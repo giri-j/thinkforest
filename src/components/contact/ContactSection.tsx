@@ -9,6 +9,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, FormEvent } from 'react';
 import s from './ContactSection.module.css';
+import ConveyorLoop from '@/components/ui/conveyor-loop';
 import {
   CONTACT_EMAIL,
   EMAIL_RE,
@@ -513,7 +514,13 @@ export default function ContactSection() {
 
               <div className={s.actions}>
                 <button type="submit" className={`${s.pill} ${s.send}`} disabled={status === 'sending'}>
-                  {status === 'sending' ? '보내는 중…' : '제안 보내기 →'}
+                  {status === 'sending' ? (
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+                      보내는 중 <ConveyorLoop size="sm" tone="ink" label="보내는 중" />
+                    </span>
+                  ) : (
+                    '제안 보내기 →'
+                  )}
                 </button>
               </div>
 

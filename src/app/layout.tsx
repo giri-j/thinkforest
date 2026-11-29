@@ -3,6 +3,7 @@ import { Gowun_Batang } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import NavigationLoader from "@/components/NavigationLoader";
 import { config } from "@/lib/config";
 
 const gowunBatang = Gowun_Batang({
@@ -44,6 +45,7 @@ export default function RootLayout({
         <Navbar />
         {children}
         <Footer />
+        <NavigationLoader />
       </body>
     </html>
   );
