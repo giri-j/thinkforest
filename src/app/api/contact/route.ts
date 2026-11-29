@@ -90,21 +90,38 @@ export async function POST(req: Request) {
     ...(org ? ([['소속', org]] as [string, string][]) : []),
   ];
 
+  // 메일 앱(특히 네이버·Gmail)은 색 상속과 rgba를 무시하는 경우가 많아서
+  // 모든 글자에 불투명 hex 색을 직접 지정하고, 배경도 bgcolor 속성으로 한 번 더 겁니다.
+  const C = {
+    bg: '#0b0f0c',
+    box: '#1c211d',
+    line: '#343a35',
+    text: '#f5f1e8',
+    label: '#b5ae9f',
+    accent: '#e1b970',
+    muted: '#a39d90',
+  };
+  const font = "-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif";
+
   const html = `
-  <div style="font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;max-width:560px;margin:0 auto;padding:28px;background:#0b0f0c;color:#f2ede3;border-radius:14px">
-    <p style="margin:0 0 6px;font-size:11px;letter-spacing:.24em;color:#e1b970;font-family:monospace">[ 기획의 숲 ] — NEW LETTER</p>
-    <h1 style="margin:0 0 22px;font-size:22px;line-height:1.4">${esc(name)}님이 ${esc(label)} 문의를 보냈어요</h1>
-    <table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:22px">
-      ${rows
-        .map(
-          ([k, v]) =>
-            `<tr><td style="padding:8px 0;color:rgba(242,237,227,.55);width:84px;border-bottom:1px solid rgba(242,237,227,.1)">${esc(k)}</td><td style="padding:8px 0;border-bottom:1px solid rgba(242,237,227,.1)">${esc(v)}</td></tr>`,
-        )
-        .join('')}
-    </table>
-    <div style="white-space:pre-wrap;font-size:15px;line-height:1.75;padding:18px;border-radius:10px;background:rgba(242,237,227,.05)">${esc(message)}</div>
-    <p style="margin:22px 0 0;font-size:12px;color:rgba(242,237,227,.5)">이 메일에서 바로 '답장'을 누르면 ${esc(email)} 로 회신됩니다.</p>
-  </div>`;
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.bg}" style="max-width:560px;margin:0 auto;background:${C.bg};border-radius:14px;font-family:${font}">
+    <tr><td style="padding:28px;color:${C.text}">
+      <p style="margin:0 0 6px;font-size:11px;letter-spacing:.24em;color:${C.accent};font-family:monospace">[ 기획의 숲 ] — NEW LETTER</p>
+      <h1 style="margin:0 0 22px;font-size:22px;line-height:1.4;color:${C.text}">${esc(name)}님이 ${esc(label)} 문의를 보냈어요</h1>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-size:14px;margin-bottom:22px">
+        ${rows
+          .map(
+            ([k, v]) =>
+              `<tr><td width="84" style="padding:10px 0;width:84px;color:${C.label};border-bottom:1px solid ${C.line};font-family:${font}">${esc(k)}</td><td style="padding:10px 0;color:${C.text};font-weight:600;border-bottom:1px solid ${C.line};font-family:${font}">${esc(v)}</td></tr>`,
+          )
+          .join('')}
+      </table>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.box}" style="background:${C.box};border-radius:10px">
+        <tr><td style="padding:18px;white-space:pre-wrap;font-size:15px;line-height:1.75;color:${C.text};font-family:${font}">${esc(message)}</td></tr>
+      </table>
+      <p style="margin:22px 0 0;font-size:12px;color:${C.muted}">이 메일에서 바로 '답장'을 누르면 <span style="color:${C.accent}">${esc(email)}</span> 로 회신됩니다.</p>
+    </td></tr>
+  </table>`;
 
   const text = [
     `[기획의 숲] ${label} 문의`,
