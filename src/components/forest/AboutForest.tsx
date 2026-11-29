@@ -13,6 +13,14 @@ import {
 import d from '@/components/blog/desk/desk.module.css'
 import { useReveal } from './useReveal'
 import f from './forest.module.css'
+import MagneticLink from './MagneticLink'
+
+/* 자석 버튼의 화살표 — 글자색(currentColor)을 따라 금색 ↔ 검정으로 바뀐다 */
+const ArrowIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M5 12h13M13 6l6 6-6 6" />
+  </svg>
+)
 
 /* 프로젝트 목록 한 줄 — 대표 프로젝트와 그 외를 같은 표에 싣는다 */
 const WORK = [
@@ -60,7 +68,7 @@ export default function AboutForest() {
           ))}
         </ul>
         <p className={f.portfolioRow} data-rv>
-          <Link href="/portfolio" className={`${f.pill} ${f.pillHint}`}>포트폴리오 보러가기 →</Link>
+          <MagneticLink href="/portfolio" className={`${f.pill} ${f.pillHint}`}>포트폴리오 보러가기 <ArrowIcon /></MagneticLink>
         </p>
       </section>
 
@@ -126,7 +134,7 @@ export default function AboutForest() {
           })}
         </ul>
         <p className={f.portfolioRow} data-rv>
-          <Link href="/portfolio" className={`${f.pill} ${f.pillHint}`}>포트폴리오 보러가기 →</Link>
+          <MagneticLink href="/portfolio" className={`${f.pill} ${f.pillHint}`}>포트폴리오 보러가기 <ArrowIcon /></MagneticLink>
           <span className={`${d.mono} ${f.portfolioNote}`}>해본 일 전부를 영상·화면과 함께 모았습니다</span>
         </p>
       </section>
