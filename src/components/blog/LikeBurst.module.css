@@ -1,0 +1,62 @@
+/* Like Burst — 하트가 눌렸다 튀어 오르며 금색으로 차고, 점들이 둥글게 퍼지며,
+   숫자가 한 칸 굴러 올라갑니다. 움직임은 LikeBurst.tsx의 스프링이 맡고, 여기는 모양만. */
+
+.wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.like {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 20px 0 16px;
+  border: 1px solid rgba(225, 185, 112, 0.6);
+  border-radius: 999px;
+  background: rgba(242, 237, 227, 0.035);
+  color: #f2ede3;
+  cursor: pointer;
+  font-family: var(--font-tf-mono), ui-monospace, monospace;
+  font-size: 15px;
+  font-weight: 500;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.3s, border-color 0.3s;
+}
+.like:hover { background: rgba(225, 185, 112, 0.1); }
+.like:focus-visible { outline: 1px solid #e1b970; outline-offset: 3px; }
+.like[aria-pressed='true'] { border-color: #e1b970; }
+
+.hw { position: relative; width: 22px; height: 22px; flex-shrink: 0; }
+.heart { position: absolute; inset: 0; width: 22px; height: 22px; overflow: visible; will-change: transform; }
+.hp {
+  fill: transparent;
+  stroke: rgba(242, 237, 227, 0.74);
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+
+.burst { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.burst i {
+  position: absolute;
+  left: -2.5px;
+  top: -2.5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.num { position: relative; height: 20px; overflow: hidden; font-variant-numeric: tabular-nums; }
+.col { display: flex; flex-direction: column; will-change: transform; }
+.col b { display: block; height: 20px; line-height: 20px; font-weight: 500; }
+
+.note {
+  font-family: var(--font-tf-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: rgba(242, 237, 227, 0.46);
+}

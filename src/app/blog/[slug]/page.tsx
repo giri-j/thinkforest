@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { deskDate, getAdjacentPosts, getAllPosts, getCategoryMeta, getPostBySlug, signDate } from '@/lib/blog'
 import MDXContent from '@/components/blog/MDXContent'
 import ViewCounter from '@/components/blog/ViewCounter'
+import LikeBurst from '@/components/blog/LikeBurst'
 import { Divider } from '@/components/blog/desk/Ornaments'
 import s from '@/components/blog/desk/desk.module.css'
 
@@ -73,6 +74,10 @@ export default async function PostPage(context: { params: Promise<{ slug: string
                     <p>Yours truly,</p>
                     <p className={s.hand}>{AUTHOR}</p>
                     <span className={s.mono}>{post.place || PLACE}, {signDate(post.date)}</span>
+                </div>
+
+                <div style={{ marginTop: 40 }}>
+                    <LikeBurst slug={slug} />
                 </div>
 
                 <section className={s.keep}>

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { deskDate, getCategoryMeta, type Post } from '@/lib/blog-meta'
 import s from './desk.module.css'
+import CardLikes from './CardLikes'
 
 /* 매거진식 카드 목록 — 큰 세로 이미지, 제목, 그 아래 한 줄(주제 · 날짜).
    발췌문은 두지 않는다. 사진과 제목이 전부다. */
@@ -25,6 +26,7 @@ export default function PostGrid({ posts, latestSlug, numbers, empty = '아직 �
               <img src={p.image} alt="" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
               {no !== undefined && <span className={`${s.cardNo} ${s.mono}`}>{String(no).padStart(3, '0')}</span>}
               {p.slug === latestSlug && <span className={`${s.badge} ${s.cardBadge} ${s.mono}`}>Latest</span>}
+              <CardLikes slug={p.slug} />
             </Link>
             <h3 className={s.cardTitle}><Link href={`/blog/${p.slug}`}>{p.title}</Link></h3>
             <p className={`${s.cardMeta} ${s.mono}`}>

@@ -179,6 +179,38 @@
 }
 .cardNo { position: absolute; left: 14px; bottom: 12px; z-index: 1; color: rgba(242, 237, 227, 0.8); }
 .cardBadge { position: absolute; right: 12px; top: 12px; z-index: 1; margin: 0; background: rgba(11, 15, 12, 0.55); backdrop-filter: blur(6px); }
+/* 좋아요 숫자 — PC: 마우스를 올리면 어두운 막 + 가운데 ♥ 숫자 (인스타그램 그리드처럼) */
+.cardLikes {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(11, 15, 12, 0.42);
+  opacity: 0; transition: opacity 0.35s var(--ease);
+  pointer-events: none;
+}
+.cardLikesInner {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--ink); font-size: 15px; letter-spacing: 0.02em;
+  transform: translateY(6px); transition: transform 0.45s var(--ease);
+}
+.cardLikesInner svg { width: 20px; height: 20px; color: var(--gold); }
+.cardLikesInner b { font-weight: 500; }
+.card:hover .cardLikes, .cardImg:focus-visible .cardLikes { opacity: 1; }
+.card:hover .cardLikesInner { transform: none; }
+
+/* 모바일·태블릿(마우스 없는 기기): 사진 우측 하단에 작은 알약으로 늘 보임. 0개면 숨김 */
+@media (hover: none), (max-width: 760px) {
+  .cardLikes {
+    inset: auto 12px 12px auto; opacity: 1; background: none;
+  }
+  .cardLikesInner {
+    transform: none; gap: 6px; padding: 5px 10px 5px 8px; border-radius: 999px;
+    background: rgba(11, 15, 12, 0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    font-size: 12px;
+  }
+  .cardLikesInner svg { width: 14px; height: 14px; }
+  .cardLikes[data-zero] { display: none; }
+}
+
 .desk .cardTitle {
   margin: 18px 0 8px; font-family: var(--sans); font-weight: 600;
   font-size: clamp(17px, 1.45vw, 21px); line-height: 1.4; letter-spacing: -0.02em;
