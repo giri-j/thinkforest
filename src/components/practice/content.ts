@@ -73,7 +73,7 @@ export const prologue = {
   statement: ['문제는 현장에서 들리고,', '답은 구조에서 보인다.'],
   intro: '제 기획에는 다섯 개의 동사가 있습니다.',
   verbs: '듣고, 좁히고, 덜어내고, 잇고, 짓는다.',
-  facts: '1만 개 매장 · 월 수천만 건 · 50억 IR · 설립 2개월 첫 드롭',
+  facts: '1만 개 매장 · 월 수천만 건 · 30억 IR · 설립 2개월 첫 드롭',
 }
 
 export const chapters: Chapter[] = [
@@ -131,9 +131,9 @@ export const chapters: Chapter[] = [
   },
   {
     id: 'persuade', no: 'IV', en: 'PERSUADE', verb: '잇다', stage: '04 · 나무', growth: 'tree', theme: 'night',
-    question: ['매출 0원의 회사가', '50억을 설득하는 법.'],
+    question: ['매출 0원의 회사가', '30억을 설득하는 법.'],
     body: 'COO의 숫자, CTO의 기술, CFO의 리스크. 서로 다른 세 개의 언어를 하나의 이야기로 엮었다. 장표의 90%를 직접 썼다. 셀룩에서는 입점몰이 거절할 수 없는 제안을 만들었고, 참여 업체의 매출은 최대 2,000%까지 뛰었다.',
-    big: '50억', bigCaption: '매출이 없던 회사가 받아낸 믿음',
+    big: '30억', bigCaption: '매출이 없던 회사가 받아낸 믿음',
     maxim: '기획은 안을 정리하는 기술이자, 밖을 움직이는 언어다.',
     caption: '그린앤그레이 IR · 셀룩 기획전',
     media: 'stack',

@@ -78,7 +78,7 @@ export const growth: GrowthStage[] = [
         highlights: [
             '기획전 참여 업체 매출 신장 300~2,000%',
             '창립 이래 첫 매출 · 200개 업체 입점',
-            '대기업 N사 50억 투자 유치 IR',
+            '대기업 N사 30억 투자 유치 IR',
         ],
     },
     {
@@ -200,10 +200,10 @@ export const otherProjects: OtherProject[] = [
     },
     {
         title: '대기업 투자 유치 IR 자료 작성',
-        metric: '50억 투자 유치 성공',
+        metric: '30억 투자 유치 성공',
         org: "패션 커머스 스타트업 'G사'",
         tag: 'IR',
-        note: 'COO·CFO의 의견을 하나의 논리로 묶어 대기업 N사 50억 원 투자 유치',
+        note: 'COO·CFO의 의견을 하나의 논리로 묶어 대기업 N사 30억 원 투자 유치',
         href: '/about/case-study/green-gray',
     },
     {

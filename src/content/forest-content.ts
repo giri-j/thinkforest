@@ -158,7 +158,7 @@ export const projects: Project[] = [
     no: '04',
     watermark: 'PERSUADE',
     name: 'PERSUADE',
-    tagline: '매출 0원의 회사가 50억을 설득하는 법',
+    tagline: '매출 0원의 회사가 30억을 설득하는 법',
     label: '그린앤그레이 IR · 셀룩 기획전',
     stage: 'STAGE 04 · 나무',
     description:

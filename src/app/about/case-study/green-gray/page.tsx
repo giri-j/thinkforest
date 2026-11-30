@@ -40,7 +40,7 @@ export default function GreenGrayIRCaseStudy() {
                         Start-up IR / Funding
                     </div>
                     <h1 className="reveal text-5xl md:text-7xl font-bold text-brand-dark tracking-tighter leading-tight mb-12">
-                        그린앤그레이 IR <br />투자 유치 프로젝트 (50억)
+                        그린앤그레이 IR <br />투자 유치 프로젝트 (30억)
                     </h1>
 
                     <div className="reveal grid grid-cols-2 md:grid-cols-4 gap-8 py-10 border-y border-orange-500/10">
@@ -58,7 +58,7 @@ export default function GreenGrayIRCaseStudy() {
                         </div>
                         <div>
                             <p className="text-sm font-bold text-secondary-foreground uppercase tracking-wider mb-2">Impact</p>
-                            <p className="text-xl font-bold text-orange-600">50억 유치 성공</p>
+                            <p className="text-xl font-bold text-orange-600">30억 유치 성공</p>
                         </div>
                     </div>
                 </div>
@@ -182,7 +182,7 @@ export default function GreenGrayIRCaseStudy() {
                                 <Coins className="w-16 h-16 mx-auto mb-6 text-orange-200" />
                                 <p className="text-xl font-black uppercase tracking-widest mb-4 opacity-80 underline decoration-2 underline-offset-8">Series Success</p>
                                 <div className="text-7xl md:text-9xl font-black tracking-tighter mb-8">
-                                    50억 원
+                                    30억 원
                                 </div>
                                 <h3 className="text-2xl md:text-3xl font-bold mb-10 tracking-tight leading-snug">
                                     ‘N’사로부터 투자 유치 성공

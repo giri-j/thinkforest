@@ -226,7 +226,7 @@ export default function LotteO4OCaseStudy() {
                     <div className="flex gap-4">
                         <span className="text-gray-400">Next Project</span>
                         <Link href="/about/case-study/green-gray" className="font-bold hover:text-primary transition-colors flex items-center gap-2 text-brand-dark">
-                            그린앤그레이 IR 50억 유치 <ArrowRight className="w-5 h-5" />
+                            그린앤그레이 IR 30억 유치 <ArrowRight className="w-5 h-5" />
                         </Link>
                     </div>
                 </div>
