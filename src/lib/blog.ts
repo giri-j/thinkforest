@@ -54,12 +54,18 @@ export async function getAllPosts(): Promise<Post[]> {
             const stats = readingTime(content)
             const minutes = Math.max(1, Math.ceil(stats.minutes))
 
-            const slug = data.slug || file.replace('.mdx', '')
+            // 글 주소는 번호다. 새 글은 프런트매터에 no: (마지막 번호 + 1)을 적는다.
+            const no = Number(data.no)
+            if (!Number.isInteger(no) || no < 1) {
+                throw new Error(`[blog] ${file}: 프런트매터에 글 번호(no: 4 같은 양의 정수)가 필요합니다.`)
+            }
             return {
                 tags: [],
                 summary: '',
+                aliases: [],
                 ...data,
-                slug,
+                no,
+                slug: String(no),
                 image: '',
                 readingTime: `${minutes} min`,
                 minutes,
@@ -67,12 +73,26 @@ export async function getAllPosts(): Promise<Post[]> {
                 content
             } as unknown as Post
         })
-        .filter((post) => !post.draft)
         .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 
-    assignImages(posts)
-    return posts
+    // 같은 번호가 두 번 쓰이면 한 글의 주소가 가려지므로 빌드에서 막는다 (초안도 번호를 미리 차지한다)
+    const seen = new Map<number, string>()
+    for (const p of posts) {
+        if (seen.has(p.no)) throw new Error(`[blog] 글 번호 ${p.no}가 겹칩니다: "${seen.get(p.no)}" / "${p.title}"`)
+        seen.set(p.no, p.title)
+    }
+
+    const published = posts.filter((post) => !post.draft)
+    assignImages(published)
+    return published
 }
+
+/* 예전 주소(영어 이름) → 지금 글. 공유된 옛 링크를 /blog/{no}로 보내는 데 쓴다. */
+export async function getPostByAlias(alias: string): Promise<Post | null> {
+    const posts = await getAllPosts()
+    return posts.find((post) => post.aliases?.includes(alias)) || null
+}
+
 
 export async function getPostBySlug(slug: string): Promise<Post | null> {
     const posts = await getAllPosts()

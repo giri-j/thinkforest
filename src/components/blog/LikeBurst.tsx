@@ -35,8 +35,9 @@ const ROW = 20; // .col b 높이(px)
 
 const fmt = (n: number) => n.toLocaleString('ko-KR');
 
-export default function LikeBurst({ slug }: { slug: string }) {
+export default function LikeBurst({ slug, aliases = [] }: { slug: string; aliases?: string[] }) {
   const storageKey = `liked_${slug}`;
+  const aliasKey = aliases.join(',');
 
   const [liked, setLiked] = useState(false);
   const [count, setCount] = useState<number | null>(null); // 내 좋아요까지 포함한 서버 숫자
@@ -134,6 +135,15 @@ export default function LikeBurst({ slug }: { slug: string }) {
     let saved = false;
     try {
       saved = localStorage.getItem(storageKey) === '1';
+      // 글 주소가 번호로 바뀌기 전에 누른 좋아요(liked_옛주소)를 새 열쇠로 옮긴다 — 다시 눌러 두 번 세지 않도록
+      if (!saved && aliasKey) {
+        const old = aliasKey.split(',').find((a) => localStorage.getItem(`liked_${a}`) === '1');
+        if (old) {
+          localStorage.setItem(storageKey, '1');
+          localStorage.removeItem(`liked_${old}`);
+          saved = true;
+        }
+      }
     } catch {}
     F.current = spring(saved ? 1 : 0, 300, F.current.c);
     N.current = spring(saved ? 1 : 0, 260, N.current.c);
@@ -155,7 +165,7 @@ export default function LikeBurst({ slug }: { slug: string }) {
       if (raf.current !== null) cancelAnimationFrame(raf.current);
       raf.current = null;
     };
-  }, [slug, storageKey, render]);
+  }, [slug, storageKey, aliasKey, render]);
 
   const onClick = async () => {
     if (busy.current || count === null) return;

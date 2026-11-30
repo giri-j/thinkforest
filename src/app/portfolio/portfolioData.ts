@@ -58,7 +58,7 @@ export const PROJECTS: Project[] = [
     role: '기획, 디자인, 개발',
     media: { kind: 'video', src: '/images/blog/wedding/fireworks.mp4', poster: '/images/blog/wedding/fireworks-poster.jpg' },
     links: [
-      { label: '제작기 읽기', href: '/blog/self-made-mobile-wedding-invitation', kind: 'blog' },
+      { label: '제작기 읽기', href: '/blog/2', kind: 'blog' },
       { label: '청첩장 보기', href: '/wedding', kind: 'site' },
     ],
   },
@@ -121,7 +121,7 @@ export const PROJECTS: Project[] = [
     metric: '2개월 만에 유료화',
     media: { kind: 'video', src: '/images/portfolio/revind.mp4', poster: '/images/portfolio/revind-poster.jpg' },
     links: [
-      { label: '사업 이야기 읽기', href: '/blog/revind-multilink-service', kind: 'blog' },
+      { label: '사업 이야기 읽기', href: '/blog/1', kind: 'blog' },
       { label: 'revind.io', href: 'https://revind.io', kind: 'site' },
     ],
     featured: true,

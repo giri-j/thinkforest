@@ -1,6 +1,6 @@
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
-import { deskDate, getAdjacentPosts, getAllPosts, getCategoryMeta, getPostBySlug, signDate } from '@/lib/blog'
+import { notFound, permanentRedirect } from 'next/navigation'
+import { deskDate, getAdjacentPosts, getAllPosts, getCategoryMeta, getPostByAlias, getPostBySlug, signDate } from '@/lib/blog'
 import MDXContent from '@/components/blog/MDXContent'
 import ViewCounter from '@/components/blog/ViewCounter'
 import LikeBurst from '@/components/blog/LikeBurst'
@@ -38,7 +38,12 @@ export default async function PostPage(context: { params: Promise<{ slug: string
     const { slug } = await context.params
     const all = await getAllPosts()
     const post = all.find((p) => p.slug === slug)
-    if (!post) notFound()
+    if (!post) {
+        // 예전 영어 주소로 들어오면 번호 주소로 영구 이동 (공유된 옛 링크가 깨지지 않게)
+        const moved = await getPostByAlias(slug)
+        if (moved) permanentRedirect(`/blog/${moved.slug}`)
+        notFound()
+    }
 
     const { newer, older } = await getAdjacentPosts(slug)
     const cat = getCategoryMeta(post.category)
@@ -77,7 +82,7 @@ export default async function PostPage(context: { params: Promise<{ slug: string
                 </div>
 
                 <div style={{ marginTop: 40 }}>
-                    <LikeBurst slug={slug} />
+                    <LikeBurst slug={slug} aliases={post.aliases} />
                 </div>
 
                 <section className={s.keep}>

@@ -48,10 +48,10 @@ export default function PostTable({ posts, latestSlug, numbers, showCategory = t
   )
 }
 
-/* slug → 글 번호(오래된 글이 1번) */
+/* slug → 글 번호 */
 export function numberPosts(all: Post[]): Record<string, number> {
-  const n = all.length
+  // 카드 번호 = 글 번호(주소와 같은 숫자). 날짜순으로 다시 세지 않는다.
   const out: Record<string, number> = {}
-  all.forEach((p, i) => { out[p.slug] = n - i })
+  all.forEach((p) => { out[p.slug] = p.no })
   return out
 }

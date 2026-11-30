@@ -29,7 +29,12 @@ export function getCategoryMeta(value: string): CategoryMeta | undefined {
 
 export interface Post {
     title: string
+    /* 글 주소(/blog/3)이자 조회수·좋아요 기록의 열쇠. 프런트매터의 no를 문자열로 바꾼 값 (blog.ts가 채운다) */
     slug: string
+    /* 글 번호 — 프런트매터에 직접 적고, 한 번 정하면 바꾸지 않는다 */
+    no: number
+    /* 예전 주소들. 이 주소로 들어오면 /blog/{no}로 영구 이동한다 */
+    aliases?: string[]
     date: string
     category: Category
     tags: string[]
