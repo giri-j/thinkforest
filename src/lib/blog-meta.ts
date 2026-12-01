@@ -36,6 +36,8 @@ export interface Post {
     /* 예전 주소들. 이 주소로 들어오면 /blog/{no}로 영구 이동한다 */
     aliases?: string[]
     date: string
+    /* 내용을 실제로 고쳤을 때만 적는 최종 수정일 (예: "2026-12-01T10:00:00+09:00"). 날짜만 바꿔 새 글처럼 보이게 하지 않는다 */
+    updated?: string
     category: Category
     tags: string[]
     summary: string
