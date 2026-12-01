@@ -40,7 +40,7 @@ export const PROJECTS: Project[] = [
     id: 'p-marketing-platform',
     field: 'service',
     title: "'P'사 통합 마케팅 플랫폼",
-    org: "스타트업 'N사' · 외주 · 약 1억 원 규모",
+    org: '외주 · 약 1억 원 규모',
     period: '2026 — 진행 중',
     sortYear: 2026,
     summary: "외주로 기획 업무를 맡은 통합 마케팅 플랫폼 개발 업무입니다. 누구나 쉽게 마케팅 이미지를 제작·편집할 수 있는 '이미지 편집' 기능이 메인이고, 이를 카카오·문자 등으로 발송하는 플랫폼입니다. 약 200개 규모의 화면을 정의하여 기획했습니다.",
