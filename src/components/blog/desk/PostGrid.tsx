@@ -30,7 +30,7 @@ export default function PostGrid({ posts, latestSlug, numbers, empty = '아직 �
             </Link>
             <h3 className={s.cardTitle}><Link href={`/blog/${p.slug}`}>{p.title}</Link></h3>
             <p className={`${s.cardMeta} ${s.mono}`}>
-              {cat ? <Link href={`/blog/category/${cat.slug}`}>{cat.key} · {cat.ko}</Link> : <span>{p.category}</span>}
+              {cat ? <Link href={`/blog/category/${cat.slug}`}>{cat.key}</Link> : <span>{p.category}</span>}
               <span className={s.cardDot} aria-hidden="true">·</span>
               <time dateTime={p.date}>{deskDate(p.date)}</time>
             </p>

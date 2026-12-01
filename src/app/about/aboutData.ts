@@ -17,7 +17,7 @@ export const heroCopy = {
 
 export const stats: Stat[] = [
     { value: '12', unit: '년', label: '커머스 현장부터 사업까지' },
-    { value: '50', unit: '억', label: '대기업 N사 투자 유치 IR' },
+    { value: '30', unit: '억', label: '대기업 N사 투자 유치 IR' },
     { value: '2,000', unit: '%', label: '기획전 참여 업체 최대 매출 신장' },
     { value: '2', unit: '개월', label: '기획부터 유료화까지 (Revind)' },
     { value: '200', unit: '%', label: '교육 플랫폼 월간 활성 사용자 증가' },
