@@ -21,6 +21,8 @@ export const metadata: Metadata = {
   description: "아이디어가 기획을 만나, 사업으로 자라납니다. 기획자 기리의 포트폴리오와 블로그.",
   icons: { icon: "/favicon.svg" },
   alternates: { types: { "application/rss+xml": "/feed.xml" } },
+  // 네이버 서치어드바이저 사이트 소유 확인
+  verification: { other: { "naver-site-verification": "3963934db3bf08180816ad4e53646779fa8908f1" } },
   openGraph: {
     type: "website",
     siteName: "기획의 숲",
