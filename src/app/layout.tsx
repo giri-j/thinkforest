@@ -13,7 +13,9 @@ const gowunBatang = Gowun_Batang({
   preload: false,
 });
 
-const OG_IMAGE = "/practice3/c/095.webp"; // 황금 숲의 도시 — 1280×720
+const PRETENDARD_CSS =
+  "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css";
+const OG_IMAGE ="/practice3/c/095.webp"; // 황금 숲의 도시 — 1280×720
 
 export const metadata: Metadata = {
   metadataBase: new URL(config.siteUrl),
@@ -43,6 +45,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko" className={gowunBatang.variable} suppressHydrationWarning>
+      <head>
+        {/* 기본 서체: 글꼴 서버에 미리 연결해 두고, 쓰인 글자 묶음만 받는 Pretendard Variable */}
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
+        <link rel="stylesheet" href={PRETENDARD_CSS} />
+      </head>
       <body>
         <Navbar />
         {children}

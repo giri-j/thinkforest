@@ -1,7 +1,6 @@
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
-/* 운영 페이지 기본 서체 — Pretendard Variable 다이내믹 서브셋(페이지에 쓰인 글자 묶음만 받는다).
-   위의 정적 Pretendard는 /wedding · /vanschneider 등이 'Pretendard' 이름으로 직접 쓰고 있어 남겨 둔다. */
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+/* 기본 서체 Pretendard Variable(다이내믹 서브셋)은 layout.tsx의 <head>에서 <link>로 불러온다.
+   CSS 안의 @import는 'CSS → CSS → 글꼴'로 줄줄이 기다리게 해 첫 화면을 늦춘다.
+   정적 Pretendard(같은 글꼴의 고정 굵기판)는 더 받지 않는다 — 'Pretendard'만 적힌 곳은 모두 'Pretendard Variable'을 먼저 쓰도록 바꿨다. */
 
 
 @tailwind base;

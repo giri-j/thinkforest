@@ -43,7 +43,7 @@ const NaverMap = ({ clientId }: NaverMapProps) => {
       icon: {
         content: `
           <div style="position:relative; cursor:pointer;">
-            <div style="background:#8BA48B; padding:8px 16px; border-radius:20px; color:white; font-size:13px; font-weight:bold; white-space:nowrap; box-shadow:0 4px 15px rgba(0,0,0,0.2); border:2px solid white; transform:translateY(-100%) translateX(-50%); margin-top:-15px; font-family: 'Pretendard', sans-serif;">
+            <div style="background:#8BA48B; padding:8px 16px; border-radius:20px; color:white; font-size:13px; font-weight:bold; white-space:nowrap; box-shadow:0 4px 15px rgba(0,0,0,0.2); border:2px solid white; transform:translateY(-100%) translateX(-50%); margin-top:-15px; font-family: 'Pretendard Variable', 'Pretendard', sans-serif;">
               루벨 강동
             </div>
             <div style="width:14px; height:14px; background:#8BA48B; border:3px solid white; border-radius:50%; position:absolute; top:-7px; left:-7px; box-shadow:0 2px 5px rgba(0,0,0,0.3);"></div>

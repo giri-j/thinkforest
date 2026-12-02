@@ -14,10 +14,10 @@
   --c-panel: var(--panel, rgba(242, 237, 227, 0.035));
   --c-bg: #0b0f0c;
   --c-err: #f0a08f;
-  --f-head: var(--head, 'Inter Tight', Pretendard, sans-serif);
+  --f-head: var(--head, 'Inter Tight', 'Pretendard Variable', Pretendard, sans-serif);
   --f-serif: var(--serif, 'Noto Serif KR', serif);
   --f-mono: var(--mono, 'IBM Plex Mono', ui-monospace, monospace);
-  --f-sans: var(--sans, Pretendard, -apple-system, sans-serif);
+  --f-sans: var(--sans, 'Pretendard Variable', Pretendard, -apple-system, sans-serif);
   --e: var(--ease, cubic-bezier(0.19, 1, 0.22, 1));
 
   display: grid;

@@ -83,7 +83,7 @@
 .menuGroup > span {
   padding-bottom: 14px;
   border-bottom: 1px solid var(--white);
-  font: 500 12px var(--vs-mono), Pretendard, monospace;
+  font: 500 12px var(--vs-mono), "Pretendard Variable", Pretendard, monospace;
   color: var(--grey);
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -491,7 +491,7 @@
 /* ================= forest additions ================= */
 .page,
 .page * {
-  --ko: Pretendard, "Pretendard Variable", var(--vs-sans), system-ui, sans-serif;
+  --ko: "Pretendard Variable", Pretendard, var(--vs-sans), system-ui, sans-serif;
 }
 .ko {
   font-family: var(--ko);

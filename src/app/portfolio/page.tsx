@@ -11,6 +11,7 @@ import p from '@/components/portfolio/portfolio.module.css'
 
 export const metadata: Metadata = {
     title: 'Portfolio — 기획의 숲',
+    alternates: { canonical: '/portfolio', types: { 'application/rss+xml': '/feed.xml' } },
     description: 'IT 서비스부터 현장 운영, 사업과 그 밖의 일까지. 기획자 기리가 해본 일 전부.',
 }
 

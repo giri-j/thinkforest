@@ -13,7 +13,7 @@ export async function generateMetadata(context: { params: Promise<{ category: st
     const { category } = await context.params
     const meta = getCategoryMeta(category)
     if (!meta) return {}
-    return { title: `${meta.key} — Forest Desk`, description: meta.description }
+    return { title: `${meta.key} — Forest Desk`, description: meta.description, alternates: { canonical: `/blog/category/${meta.slug}`, types: { 'application/rss+xml': '/feed.xml' } } }
 }
 
 /* 주제 페이지 — 목차와 같은 머리·주제 줄·카드 격자. 다른 점은 제목과 설명뿐. */

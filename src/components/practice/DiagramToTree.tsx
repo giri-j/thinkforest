@@ -628,7 +628,7 @@ export default function DiagramToTree() {
                 color: l.root ? "#FFFFFF" : "rgba(214,236,246,0.92)",
                 fontWeight: l.root ? 700 : 500,
                 letterSpacing: "-0.01em",
-                fontFamily: "Pretendard, sans-serif",
+                fontFamily: "'Pretendard Variable', Pretendard, sans-serif",
               }}
             >
               {l.label}

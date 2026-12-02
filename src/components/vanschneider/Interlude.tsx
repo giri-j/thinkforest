@@ -14,7 +14,7 @@ const FRUIT_Y = [74, 64, 52, 64, 74];
 const FRUIT_R = [7, 8, 9, 8, 7];
 const LINE = "#8c9c8b";
 const MONO = "var(--vs-mono), monospace";
-const KO = "Pretendard, var(--vs-sans), sans-serif";
+const KO = "'Pretendard Variable', Pretendard, var(--vs-sans), sans-serif";
 
 function Diagram() {
   return (

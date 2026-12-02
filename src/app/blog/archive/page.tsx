@@ -3,7 +3,7 @@ import { getAllPosts } from '@/lib/blog'
 import PostTable, { numberPosts } from '@/components/blog/desk/PostTable'
 import s from '@/components/blog/desk/desk.module.css'
 
-export const metadata = { title: 'Archive — Forest Desk', description: '연도별로 모아 둔 기획의 숲의 글.' }
+export const metadata = { title: 'Archive — Forest Desk', description: '연도별로 모아 둔 기획의 숲의 글.', alternates: { canonical: '/blog/archive', types: { 'application/rss+xml': '/feed.xml' } } }
 
 export default async function ArchivePage() {
     const posts = await getAllPosts()

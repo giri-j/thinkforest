@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { deskDate, getCategoryMeta, type Post } from '@/lib/blog-meta'
 import s from './desk.module.css'
@@ -22,8 +23,15 @@ export default function PostGrid({ posts, latestSlug, numbers, empty = '아직 �
         return (
           <article key={p.slug} className={s.card}>
             <Link href={`/blog/${p.slug}`} className={s.cardImg} aria-hidden="true" tabIndex={-1}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.image} alt="" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
+              {/* 화면에 보이는 크기에 맞춰 줄이고 AVIF/WebP로 바꿔 보낸다 (원본 1200×1500 JPG 그대로 받지 않게) */}
+              <Image
+                src={p.image}
+                alt=""
+                fill
+                sizes="(max-width: 760px) 92vw, (max-width: 1100px) 46vw, 400px"
+                loading={i < 3 ? 'eager' : 'lazy'}
+                fetchPriority={i === 0 ? 'high' : undefined}
+              />
               {no !== undefined && <span className={`${s.cardNo} ${s.mono}`}>{String(no).padStart(3, '0')}</span>}
               {p.slug === latestSlug && <span className={`${s.badge} ${s.cardBadge} ${s.mono}`}>Latest</span>}
               <CardLikes slug={p.slug} />

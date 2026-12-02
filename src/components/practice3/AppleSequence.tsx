@@ -214,12 +214,17 @@ export default function AppleSequence() {
     const O = mk('o', N_O), F = mk('f', N_F), TL = mk('t', N_TL), ON = mk('n', N_ON)
 
     let alive = true
-    const TOTAL = N_O + N_F + N_TL + N_ON
-    let settled = 0
+    let started = 0, settled = 0
+    /* 데이터 절약 모드·느린 회선에선 4장 간격까지만 받는다 — 사이는 앞뒤 프레임을 섞어 그린다 */
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+    const lite = !!conn && (!!conn.saveData || /(^|-)(2g|3g)$/.test(conn.effectiveType || ''))
+    let draggedOnce = false /* 나무를 직접 돌려 본 뒤에야 회전 프레임 전체가 필요하다 (그 전엔 자동 흔들림 구간만) */
+    let vidFailed = false /* 엔딩 영상(hero-loop.mp4)이 막혔을 때만 대체 프레임(ON)을 촘촘히 받는다 */
     /* 디코딩까지 끝난 프레임만 ok로 표시한다 — 그리는 순간에 메인 스레드에서 디코딩하며 버벅이지 않도록 */
     const load = (fr: Frame) =>
       new Promise<void>((res) => {
         if (fr.img) return res()
+        started++
         const im = new Image()
         im.decoding = 'async'
         im.src = fr.src
@@ -229,22 +234,42 @@ export default function AppleSequence() {
           .catch(() => {})
           .finally(() => { settled++; res() })
       })
-    /* 로딩 순서: 세 시퀀스 모두 성기게(8장 간격) 먼저 받고 → 4 → 2 → 1장 간격으로 촘촘하게 채운다.
-       같은 간격 안에서는 지금 보고 있는 장면의 시퀀스가 먼저다 — 빠르게 스크롤해도 근처 프레임이 이미 있다 */
-    const order = () => (sv < T.fall0 ? [O, F, TL, ON] : sv < T.rev0 ? [F, TL, ON, O] : [TL, ON, F, O])
-    const pick = (): Frame | null => {
-      for (const step of [8, 4, 2, 1]) {
-        for (const list of order()) {
-          for (let i = 0; i < list.length; i += step) if (!list[i].img) return list[i]
+    /* 로딩 순서 — 방문하자마자 331장(약 75MB)을 다 받지 않도록, 필요해질 때 받는다.
+       1) 모든 시퀀스를 8장 간격으로 성기게 — 빠르게 스크롤해도 장면이 비지 않는다 (사이는 섞어 그림)
+       2) 지금 장면 근처의 시퀀스만 4 → 2 → 1장 간격으로 촘촘하게 (지금 장면이 먼저) */
+    const near = (): Frame[][] => {
+      const L: Frame[][] = []
+      if (sv < T.fall0 + 0.6) L.push(O) /* 히어로: 나무가 천천히 흔들린다 */
+      if (sv > 0.12 && sv < T.rev1 + 0.6) L.push(F) /* 스크롤을 시작하면 사과 낙하 */
+      if (sv > T.rev0 - 1.5) L.push(TL) /* 금빛 장면이 가까워지면 불 켜지는 도시 */
+      if (vidFailed && sv > T.city1 - 1.5) L.push(ON)
+      return L
+    }
+    const oLimit = () => (draggedOnce ? N_O : Math.min(N_O, IDLE_AMP + 4))
+    /* 받아야 할 프레임을 우선순위대로 (중복 가능) */
+    function* wanted(): Generator<Frame> {
+      for (const list of [O, F, TL, ON]) for (let i = 0; i < list.length; i += 8) yield list[i]
+      for (const step of lite ? [4] : [4, 2, 1]) {
+        for (const list of near()) {
+          const n = list === O ? oLimit() : list.length
+          for (let i = 0; i < n; i += step) yield list[i]
         }
       }
+    }
+    const pick = (): Frame | null => {
+      for (const fr of wanted()) if (!fr.img) return fr
       return null
+    }
+    const pendingCount = () => {
+      const left = new Set<Frame>()
+      for (const fr of wanted()) if (!fr.img) left.add(fr)
+      return left.size + (started - settled)
     }
     const worker = async () => {
       while (alive) {
         const fr = pick()
-        if (!fr) return
-        await load(fr)
+        if (fr) await load(fr)
+        else await new Promise((r) => window.setTimeout(r, 400)) /* 지금 필요한 건 다 받았다 — 스크롤을 기다린다 */
       }
     }
     /* 두 프레임 사이를 섞어 그린다 — 프레임 수가 적어도 움직임이 끊기지 않게 */
@@ -329,7 +354,7 @@ export default function AppleSequence() {
     const IDLE_AMP = 26, IDLE_PERIOD = 16
     let idleBase = 0, idlePhase = 0, idleW = 0, lastInput = -10
     const canDrag = () => svT < 0.12
-    const down = (e: PointerEvent) => { if (!canDrag()) return; dragging = true; orbT = orb; idleW = 0; lastX = e.clientX; cv.classList.add(s.canvasDrag) }
+    const down = (e: PointerEvent) => { if (!canDrag()) return; dragging = true; draggedOnce = true; orbT = orb; idleW = 0; lastX = e.clientX; cv.classList.add(s.canvasDrag) }
     const move = (e: PointerEvent) => {
       if (!dragging) return
       orbT = clamp(orbT + (e.clientX - lastX) * (N_O / Math.max(600, W)) * 1.1, 0, N_O - 1)
@@ -518,6 +543,7 @@ export default function AppleSequence() {
     }
     let scene = -1
     let shownSettled = -1
+    let loadShownDone = false
     /* 장면 카피의 아이브로도 처음 나타날 때 한 번 해독된다 */
     const copyEyebrows = [copy1, copy2].map((el) => el.querySelector<HTMLElement>('[data-scramble]'))
     const copyShown = [false, false]
@@ -534,6 +560,7 @@ export default function AppleSequence() {
     onVid.playsInline = true
     onVid.preload = 'auto'
     onVid.setAttribute('playsinline', '')
+    onVid.addEventListener('error', () => { vidFailed = true })
     let onVidWanted = false
     /* 프레임 대체용: 시간으로 흐르며 반복, 처음과 끝은 XFADE초 겹쳐 섞는다 */
     let onT = 0
@@ -621,7 +648,7 @@ export default function AppleSequence() {
         const want = !reduce && sv > T.city1 - 0.6
         if (want !== onVidWanted) {
           onVidWanted = want
-          if (want) onVid.play().catch(() => {})
+          if (want) onVid.play().catch(() => { vidFailed = true }) /* 자동재생이 막히면 대체 프레임으로 */
           else onVid.pause()
         }
         if (onMix > 0) {
@@ -773,11 +800,15 @@ export default function AppleSequence() {
       }
       prog.style.transform = `scaleX(${clamp(sv / END, 0, 1).toFixed(4)})`
       /* 로딩 진행: 받은 만큼 진행선 뒤에 옅게 깔리고, 다 받으면 Ready로 해독된 뒤 사라진다 */
-      if (settled !== shownSettled) {
+      /* 진행률 = 지금 장면에 필요한 프레임 중 받은 비율. 한 번 Ready가 되면 이후 배경 로딩은 조용히 한다 */
+      if (settled !== shownSettled && !loadShownDone) {
         shownSettled = settled
-        const pct = Math.round((settled / TOTAL) * 100)
-        loadBar.style.transform = `scaleX(${(settled / TOTAL).toFixed(3)})`
-        if (settled >= TOTAL) {
+        const left = pendingCount()
+        const ratio = settled / Math.max(1, settled + left)
+        const pct = Math.round(ratio * 100)
+        loadBar.style.transform = `scaleX(${ratio.toFixed(3)})`
+        if (left === 0) {
+          loadShownDone = true
           scrambleTo(loadTxt, 'Ready')
           window.setTimeout(() => loadTxt.classList.add(s.loadDone), 1400)
         } else {
@@ -826,15 +857,23 @@ export default function AppleSequence() {
       brand.style.opacity = treeDim > 0 ? (1 - 0.85 * treeDim).toFixed(3) : ''
     }
 
-    /* 첫 프레임 먼저(그동안은 <img> 포스터가 같은 장면을 보여 준다), 나머지는 우선순위대로 백그라운드 로드 */
+    /* 첫 프레임 먼저(그동안은 <img> 포스터가 같은 장면을 보여 준다).
+       나머지는 페이지(글꼴·스크립트)가 다 뜬 뒤에 받기 시작한다 — 첫 화면과 대역폭을 다투지 않게 */
+    let workerTimer = 0
+    const startWorkers = () => {
+      workerTimer = window.setTimeout(() => { if (alive) Array.from({ length: 6 }, worker) }, 300)
+    }
     Promise.all([load(O[0]), load(F[0])]).then(() => {
       if (!alive) return
       raf = requestAnimationFrame(frame)
-      Promise.all(Array.from({ length: 6 }, worker))
+      if (document.readyState === 'complete') startWorkers()
+      else window.addEventListener('load', startWorkers, { once: true })
     })
 
     return () => {
       alive = false
+      window.clearTimeout(workerTimer)
+      window.removeEventListener('load', startWorkers)
       onVid.pause()
       if (onVidSrc) { onVid.removeAttribute('src'); onVid.load() }
       cancelAnimationFrame(raf)
