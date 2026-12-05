@@ -73,9 +73,9 @@
 
 /* ---------- stats ---------- */
 .stats { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; border-top: 1px solid var(--rule); }
-.stat { display: flex; flex-direction: column-reverse; gap: 10px; padding: 26px 20px 28px 0; border-bottom: 1px solid var(--line); }
+.stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 10px; padding: 26px 20px 28px 0; border-bottom: 1px solid var(--line); }
 .stat + .stat { padding-left: 20px; border-left: 1px solid var(--line); }
-.stat dt { color: var(--ink2); font-size: 13.5px; line-height: 1.55; }
+.stat dt { color: var(--ink2); font-size: 13px; line-height: 1.55; letter-spacing: -0.015em; word-break: keep-all; }
 .stat dd { margin: 0; white-space: nowrap; font-family: var(--head); font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: var(--ink); }
 .stat dd b { font-size: clamp(34px, 3.8vw, 52px); font-weight: 700; }
 /* 슬롯머신 숫자 (SlotNumber) — 한 칸 높이 1em의 창 안에서 0~9 띠가 위로 돌다 목표 숫자에 멈춘다 */
