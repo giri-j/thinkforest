@@ -14,6 +14,7 @@ import d from '@/components/blog/desk/desk.module.css'
 import { useReveal } from './useReveal'
 import f from './forest.module.css'
 import MagneticLink from './MagneticLink'
+import SlotNumber from './SlotNumber'
 
 /* 자석 버튼의 화살표 — 글자색(currentColor)을 따라 금색 ↔ 검정으로 바뀐다 */
 const ArrowIcon = () => (
@@ -78,7 +79,7 @@ export default function AboutForest() {
           {stats.map((s, i) => (
             <div key={s.label} className={f.stat} data-rv style={{ ['--d' as string]: i }}>
               <dt>{s.label}</dt>
-              <dd><b>{s.value}</b>{s.unit && <small>{s.unit}</small>}</dd>
+              <dd><SlotNumber value={s.value} />{s.unit && <small>{s.unit}</small>}</dd>
             </div>
           ))}
         </dl>
