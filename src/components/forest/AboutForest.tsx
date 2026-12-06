@@ -150,7 +150,10 @@ export default function AboutForest() {
             {ctaCopy.titleLines[0]}<br /><span>{ctaCopy.titleLines[1]}</span>
           </p>
           <p className={f.ctaBody} data-rv style={{ ['--d' as string]: 2 }}>{ctaCopy.body}</p>
-          <Link href="/contact" className={f.pill} data-rv style={{ ['--d' as string]: 3 }}>{ctaCopy.button} →</Link>
+          {/* 자석 버튼 — 등장 효과(data-rv)의 transform과 겹치지 않게 등장은 감싼 p가 맡는다 */}
+          <p className={f.ctaBtnRow} data-rv style={{ ['--d' as string]: 3 }}>
+            <MagneticLink href="/contact" className={f.pill}>{ctaCopy.button} →</MagneticLink>
+          </p>
         </div>
         <GiriMark />
       </section>

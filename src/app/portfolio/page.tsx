@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import MagneticLink from '@/components/forest/MagneticLink'
 import { FIELDS, PROJECTS, projectsByField, type Field, type Project } from './portfolioData'
 import FieldBar from '@/components/portfolio/FieldBar'
 import ProjectIndex from '@/components/portfolio/ProjectIndex'
@@ -60,7 +60,7 @@ export default function PortfolioPage() {
                     <p className={s.eyebrow} data-rv>Walk Together</p>
                     <p className={f.ctaTitle} data-rv style={{ ['--d' as string]: 1 }}>같이 기획할 일이 있다면</p>
                     <div className={p.ctaRow} data-rv style={{ ['--d' as string]: 2 }}>
-                        <Link href="/contact" className={f.pill}>Contact →</Link>
+                        <MagneticLink href="/contact" className={f.pill}>Contact →</MagneticLink>
                     </div>
                 </div>
                 <GiriMark />
