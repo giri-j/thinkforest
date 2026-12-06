@@ -16,6 +16,7 @@ import f from './forest.module.css'
 import MagneticLink from './MagneticLink'
 import SlotNumber from './SlotNumber'
 import ReadAlong from './ReadAlong'
+import GiriMark from './GiriMark'
 
 /* 자석 버튼의 화살표 — 글자색(currentColor)을 따라 금색 ↔ 검정으로 바뀐다 */
 const ArrowIcon = () => (
@@ -151,6 +152,7 @@ export default function AboutForest() {
           <p className={f.ctaBody} data-rv style={{ ['--d' as string]: 2 }}>{ctaCopy.body}</p>
           <Link href="/contact" className={f.pill} data-rv style={{ ['--d' as string]: 3 }}>{ctaCopy.button} →</Link>
         </div>
+        <GiriMark />
       </section>
     </div>
   )

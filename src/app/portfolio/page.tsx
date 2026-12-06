@@ -5,6 +5,7 @@ import FieldBar from '@/components/portfolio/FieldBar'
 import ProjectIndex from '@/components/portfolio/ProjectIndex'
 import ProjectEntry from '@/components/portfolio/ProjectEntry'
 import Reveal from '@/components/portfolio/Reveal'
+import GiriMark from '@/components/forest/GiriMark'
 import s from '@/components/blog/desk/desk.module.css'
 import f from '@/components/forest/forest.module.css'
 import p from '@/components/portfolio/portfolio.module.css'
@@ -62,6 +63,7 @@ export default function PortfolioPage() {
                         <Link href="/contact" className={f.pill}>Contact →</Link>
                     </div>
                 </div>
+                <GiriMark />
             </section>
         </Reveal>
     )

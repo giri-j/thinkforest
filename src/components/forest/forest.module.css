@@ -106,7 +106,23 @@
 .stat dd small { margin-left: 4px; font-family: var(--sans); font-size: clamp(16px, 1.6vw, 22px); font-weight: 600; letter-spacing: -0.02em; color: var(--gold); }
 
 /* ---------- CTA (홈 엔딩 문법) ---------- */
-.cta { position: relative; margin-top: 128px; padding: 88px var(--px); overflow: hidden; border-top: 1px solid var(--line); }
+.cta { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 48px; margin-top: 128px; padding: 88px var(--px); overflow: hidden; border-top: 1px solid var(--line); }
+/* GIRI 오른쪽 위 빛줄기(SideRays) 자리 — 영역 오른쪽 절반을 덮고, 글자와 버튼보다 뒤에 깔린다 */
+.ctaRays { position: absolute; top: 0; right: 0; width: 62%; height: 100%; z-index: 0; pointer-events: none; }
+.cta > div:not(.ctaRays), .page .ctaMark { position: relative; z-index: 1; }
+/* 오른쪽 큰 이름 GIRI — 글자 모양으로 귤·바다 사진을 오려 내고(background-clip: text), 사진을 아주 천천히 옮겨 흘러가는 느낌을 준다 */
+.page .ctaMark {
+  position: relative; margin: 0; justify-self: end;
+  font-family: var(--head); font-weight: 800; font-size: clamp(110px, 15vw, 250px); line-height: 0.82; letter-spacing: -0.04em;
+  padding-right: 0.06em; /* 마지막 글자 끝이 잘리지 않게 */
+  color: transparent; background: url('/about_img/giri_mark.jpg') 0% 20% / 150% auto no-repeat;
+  -webkit-background-clip: text; background-clip: text;
+  filter: saturate(1.1);
+  animation: ctaPan 48s ease-in-out infinite alternate;
+  user-select: none;
+}
+@keyframes ctaPan { from { background-position: 0% 18%; } to { background-position: 100% 72%; } }
+@media (prefers-reduced-motion: reduce) { .page .ctaMark { animation: none; background-position: 50% 45%; } }
 .cta::before { content: ''; position: absolute; right: -10%; top: 50%; width: 60%; aspect-ratio: 1; transform: translateY(-50%); background: radial-gradient(circle, rgba(225, 185, 112, 0.16), transparent 62%); pointer-events: none; }
 .page .ctaTitle { position: relative; margin: 0 0 20px; font-family: var(--head); font-weight: 600; font-size: clamp(26px, 3.2vw, 44px); line-height: 1.35; letter-spacing: -0.035em; color: var(--ink); }
 .ctaTitle span { color: var(--gold); }
@@ -139,5 +155,7 @@
   .stat:nth-child(5) { grid-column: span 2; }
   .row { grid-template-columns: 1fr; gap: 4px; padding: 16px 0; }
   .services { grid-template-columns: 1fr; gap: 32px; margin-top: 44px; }
-  .cta { margin-top: 88px; padding: 64px var(--px); }
+  .cta { grid-template-columns: 1fr; gap: 40px; margin-top: 88px; padding: 64px var(--px); }
+  .page .ctaMark { justify-self: start; font-size: clamp(96px, 40vw, 200px); }
+  .ctaRays { width: 100%; height: 60%; top: auto; bottom: 0; }
 }
