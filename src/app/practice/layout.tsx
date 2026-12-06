@@ -1,10 +1,11 @@
-import { IBM_Plex_Mono, Noto_Sans_KR, Noto_Serif_KR, Pinyon_Script } from 'next/font/google'
+import '@/fonts/google/noto-sans-kr.css'
+import '@/fonts/google/noto-serif-kr.css'
+import '@/fonts/google/ibm-plex-mono.css'
+import '@/fonts/google/pinyon-script.css'
 
-const sans = Noto_Sans_KR({ weight: ['300', '400', '500', '700', '900'], variable: '--font-tf-sans', display: 'swap', preload: false })
-const serif = Noto_Serif_KR({ weight: ['400', '500'], variable: '--font-tf-serif', display: 'swap', preload: false })
-const mono = IBM_Plex_Mono({ weight: ['400', '500'], subsets: ['latin'], variable: '--font-tf-mono', display: 'swap' })
-const script = Pinyon_Script({ weight: '400', subsets: ['latin'], variable: '--font-tf-script', display: 'swap' })
+// Google 폰트는 프로젝트 안 사본(src/fonts/google/*.css + public/fonts)으로 씁니다. 빌드 때마다 Google에서 받아오다
+// 시간 초과로 Vercel 빌드가 실패한 적이 있어서입니다. 클래스(.font-…)가 예전 next/font의 variable 자리입니다.
 
 export default function PracticeLayout({ children }: { children: React.ReactNode }) {
-  return <div className={`${sans.variable} ${serif.variable} ${mono.variable} ${script.variable}`}>{children}</div>
+  return <div className={'font-noto-sans-kr font-noto-serif-kr font-ibm-plex-mono font-pinyon-script'}>{children}</div>
 }

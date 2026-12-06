@@ -1,17 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Gowun_Batang } from "next/font/google";
+import "@/fonts/google/gowun-batang.css";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import NavigationLoader from "@/components/NavigationLoader";
 import { config } from "@/lib/config";
 
-const gowunBatang = Gowun_Batang({
-  weight: ["400", "700"],
-  variable: "--font-gowun",
-  display: "swap",
-  preload: false,
-});
+// 고운바탕: Google 폰트 사본(src/fonts/google) — 빌드 때 Google에 접속하지 않는다. html의 font-gowun 클래스가 --font-gowun을 준다.
 
 const PRETENDARD_CSS =
   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css";
@@ -44,7 +39,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className={gowunBatang.variable} suppressHydrationWarning>
+    <html lang="ko" className="font-gowun" suppressHydrationWarning>
       <head>
         {/* 기본 서체: 글꼴 서버에 미리 연결해 두고, 쓰인 글자 묶음만 받는 Pretendard Variable */}
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
