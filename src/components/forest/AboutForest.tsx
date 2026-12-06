@@ -15,6 +15,7 @@ import { useReveal } from './useReveal'
 import f from './forest.module.css'
 import MagneticLink from './MagneticLink'
 import SlotNumber from './SlotNumber'
+import ReadAlong from './ReadAlong'
 
 /* 자석 버튼의 화살표 — 글자색(currentColor)을 따라 금색 ↔ 검정으로 바뀐다 */
 const ArrowIcon = () => (
@@ -39,7 +40,7 @@ export default function AboutForest() {
       <section className={f.intro}>
         <p className={d.eyebrow} data-rv>[ 02 ] — About</p>
         <h1 className={f.statement} data-rv style={{ ['--d' as string]: 1 }}>
-          {intro.first}<br /><span>{intro.second}</span>
+          <ReadAlong text={intro.first} /><br /><span>{intro.second}</span>
         </h1>
       </section>
 
