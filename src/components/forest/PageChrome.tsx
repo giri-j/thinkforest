@@ -9,7 +9,6 @@ export default function PageChrome({ section, title = 'ThinkForest', right, over
       <div className={s.corner}>
         <strong>{`// ${title}`}</strong>
         {section && <span>{section}</span>}
-        <span>Seoul — since 2021</span>
       </div>
       {right && right.length > 0 && (
         <div className={`${s.corner} ${s.cornerR}`}>

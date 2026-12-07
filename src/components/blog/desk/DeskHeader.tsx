@@ -8,7 +8,6 @@ export default function DeskHeader() {
     <header className={`${s.chrome} ${s.mono}`}>
       <div className={s.corner}>
         <strong>{'// Forest Desk'}</strong>
-        <span>Seoul — since 2021</span>
       </div>
     </header>
   )

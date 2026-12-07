@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
     return (
-        <ForestFrame header={<PageChrome title="Contact" right={['Say hello', '답장은 보통', '2~3일 안에 드립니다.']} />}>
+        <ForestFrame header={<PageChrome title="Contact" />}>
             <ContactSection />
         </ForestFrame>
     )
