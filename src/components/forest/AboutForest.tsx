@@ -4,7 +4,6 @@
    일하는 방식 → 걸어온 길(프로젝트 목록) → 연락. 원고는 app/about/aboutData.ts. */
 
 import { useRef } from 'react'
-import Image from 'next/image'
 import Link from 'next/link'
 import {
   heroCopy, intro, narrative, experienceTitle, experience, stats, pull, pullKeep, services,
@@ -17,6 +16,7 @@ import MagneticLink from './MagneticLink'
 import SlotNumber from './SlotNumber'
 import ReadAlong from './ReadAlong'
 import GiriMark from './GiriMark'
+import AboutBadge from './AboutBadge'
 
 /* 자석 버튼의 화살표 — 글자색(currentColor)을 따라 금색 ↔ 검정으로 바뀐다 */
 const ArrowIcon = () => (
@@ -51,10 +51,10 @@ export default function AboutForest() {
           {narrative.map((p, i) => <p key={i} data-rv style={{ ['--d' as string]: i }}>{p}</p>)}
           <p className={`${d.mono} ${f.byline}`} data-rv>{heroCopy.name} · {heroCopy.role}</p>
         </div>
-        <figure className={f.portrait} data-rv style={{ ['--d' as string]: 1, margin: 0 }}>
-          <Image src="/about_img/giri_picture.jpeg" alt="기획자 기리" fill sizes="(min-width: 768px) 420px, 320px" priority />
-          <figcaption className={`${f.figCap} ${d.mono}`}><span>Fig. 01 — 기리</span><span>Seoul</span></figcaption>
-        </figure>
+        {/* 사진 자리 — 목걸이 사원증. 카드를 잡아 끌거나 돌려 볼 수 있다 */}
+        <div data-rv style={{ ['--d' as string]: 1 }}>
+          <AboutBadge />
+        </div>
       </section>
 
       {/* 경력 표 */}
