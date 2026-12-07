@@ -13,7 +13,7 @@
 
 /* ---------- About: 소개 양식 ---------- */
 /* 큰 소개 문장 — 페이지에서 가장 큰 글씨. 둘째 문장은 한 단계 흐리게 */
-.intro { padding: 72px var(--px) 0; }
+.intro { padding: 42px var(--px) 0; }
 .page .statement {
   margin: 0; max-width: 22em; font-family: var(--sans); font-weight: 600;
   font-size: clamp(28px, 3.7vw, 52px); line-height: 1.32; letter-spacing: -0.035em;
@@ -68,6 +68,10 @@
 .rowLink::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.7s var(--ease); }
 .rowLink:hover::before { transform: scaleX(1); }
 .rowLink:hover strong { color: var(--gold); }
+/* 걸어온 길 — 맨 오른쪽에 그 일을 한 회사 로고. 어두운 배경에 맞춰 흰색 한 가지로 칠하고, 줄에 올리면 또렷해진다 */
+.rowWork { grid-template-columns: 132px 1.15fr 0.9fr 1.35fr 140px; }
+.rowLogo { justify-self: end; align-self: center; display: block; filter: brightness(0) invert(1); opacity: 0.55; transition: opacity 0.3s; }
+.rowWork:hover .rowLogo { opacity: 0.95; }
 .links { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 28px 0 0; }
 .links a { color: var(--gold); border-bottom: 1px solid rgba(225, 185, 112, 0.35); padding-bottom: 3px; transition: border-color 0.3s; }
 .links a:hover { border-color: var(--gold); }
@@ -154,14 +158,19 @@
 /* ---------- mobile ---------- */
 @media (max-width: 760px) {
   .sec { padding-top: 80px; }
-  .intro { padding-top: 40px; }
+  .intro { padding-top: 27px; }
   .bio { grid-template-columns: 1fr; gap: 40px; }
   .portrait { max-width: 320px; }
   .badge { height: 520px; }
   .stats { grid-template-columns: 1fr 1fr; }
   .stat:nth-child(odd) { padding-left: 0; border-left: 0; }
   .stat:nth-child(5) { grid-column: span 2; }
+  /* 자릿수가 많은 숫자(1억 5천만 등)는 반 칸에 안 들어가 한 줄을 통째로 쓴다 — 맨 끝(5번째)이라 2×2 아래에 놓인다 */
+  .stat.statLong { grid-column: span 2; padding-left: 0; border-left: 0; }
+  .statLong dd b { font-size: clamp(28px, 9vw, 52px); }
   .row { grid-template-columns: 1fr; gap: 4px; padding: 16px 0; }
+  .rowWork { grid-template-columns: 1fr; }
+  .rowLogo { position: absolute; top: 18px; right: 0; transform: scale(0.85); transform-origin: right top; }
   .services { grid-template-columns: 1fr; gap: 32px; margin-top: 44px; }
   .cta { grid-template-columns: 1fr; gap: 40px; margin-top: 88px; padding: 64px var(--px); }
   .page .ctaMark { justify-self: start; font-size: clamp(72px, 30vw, 150px); }

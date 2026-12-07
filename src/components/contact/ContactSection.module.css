@@ -24,7 +24,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   gap: clamp(40px, 6vw, 96px);
   align-items: start;
-  padding: 96px var(--px, 6%) 120px;
+  padding: 42px var(--px, 6%) 120px;
   min-height: min(72vh, 680px);
   color: var(--c-ink);
   font-family: var(--f-sans);
@@ -733,7 +733,7 @@ legend.q + * {
   .section {
     grid-template-columns: 1fr;
     gap: 56px;
-    padding: 80px var(--px, 6%) 96px;
+    padding: 27px var(--px, 6%) 96px;
   }
   .asideInner {
     position: static;

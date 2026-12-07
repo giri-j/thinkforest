@@ -7,7 +7,7 @@ import { useRef } from 'react'
 import Link from 'next/link'
 import {
   heroCopy, intro, narrative, experienceTitle, experience, stats, pull, pullKeep, services,
-  beliefStatement, principles, featuredCases, otherProjects, ctaCopy,
+  beliefStatement, principles, featuredCases, otherProjects, ctaCopy, COMPANIES, type CompanyKey,
 } from '@/app/about/aboutData'
 import d from '@/components/blog/desk/desk.module.css'
 import { useReveal } from './useReveal'
@@ -27,9 +27,17 @@ const ArrowIcon = () => (
 
 /* 프로젝트 목록 한 줄 — 대표 프로젝트와 그 외를 같은 표에 싣는다 */
 const WORK = [
-  ...featuredCases.map((c) => ({ title: c.title, org: c.org, tag: c.tag, note: c.metric, href: c.href })),
-  ...otherProjects.map((p) => ({ title: p.title, org: p.org, tag: p.tag, note: p.metric ?? '', href: p.href })),
+  ...featuredCases.map((c) => ({ title: c.title, company: c.company, org: c.org, tag: c.tag, note: c.metric, href: c.href })),
+  ...otherProjects.map((p) => ({ title: p.title, company: p.company, org: p.org, tag: p.tag, note: p.metric ?? '', href: p.href })),
 ]
+
+/* 회사 로고 — 가로로 긴 로고와 짧은 로고가 비슷한 무게로 보이게 넓이(가로×세로)를 맞춘다 */
+const CompanyLogo = ({ k }: { k: CompanyKey }) => {
+  const c = COMPANIES[k]
+  const h = 44 / Math.sqrt(c.ratio)
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className={f.rowLogo} src={c.logo} alt={c.name} title={c.name} width={Math.round(h * c.ratio)} height={Math.round(h)} loading="lazy" />
+}
 
 export default function AboutForest() {
   const rootRef = useRef<HTMLDivElement>(null)
@@ -39,7 +47,6 @@ export default function AboutForest() {
     <div ref={rootRef} className={f.page}>
       {/* 큰 소개 문장 */}
       <section className={f.intro}>
-        <p className={d.eyebrow} data-rv>[ 02 ] — About</p>
         <h1 className={f.statement} data-rv style={{ ['--d' as string]: 1 }}>
           <ReadAlong text={intro.first} /><br /><span>{intro.second}</span>
         </h1>
@@ -79,7 +86,7 @@ export default function AboutForest() {
       <section className={f.sec}>
         <dl className={f.stats}>
           {stats.map((s, i) => (
-            <div key={s.label} className={f.stat} data-rv style={{ ['--d' as string]: i }}>
+            <div key={s.label} className={s.value.length > 7 ? `${f.stat} ${f.statLong}` : f.stat} data-rv style={{ ['--d' as string]: i }}>
               <dt>{s.label}</dt>
               <dd><SlotNumber value={s.value} />{s.unit && <small>{s.unit}</small>}</dd>
             </div>
@@ -129,11 +136,12 @@ export default function AboutForest() {
                 <strong>{w.title}</strong>
                 <span className={f.rowType}>/ {w.tag}</span>
                 <span className={f.rowRole}>{w.note || w.org}{w.href && <em className={d.gold}> ↗</em>}</span>
+                <CompanyLogo k={w.company} />
               </>
             )
             return w.href
-              ? <li key={w.title} data-rv><Link href={w.href} className={`${f.row} ${f.rowLink}`}>{inner}</Link></li>
-              : <li key={w.title} className={f.row} data-rv>{inner}</li>
+              ? <li key={w.title} data-rv><Link href={w.href} className={`${f.row} ${f.rowWork} ${f.rowLink}`}>{inner}</Link></li>
+              : <li key={w.title} className={`${f.row} ${f.rowWork}`} data-rv>{inner}</li>
           })}
         </ul>
         <p className={f.portfolioRow} data-rv>

@@ -29,7 +29,6 @@ export default async function CategoryPage(context: { params: Promise<{ category
     return (
         <>
             <header className={`${s.magHead} ${s.in}`}>
-                <p className={s.eyebrow}>[ {meta.no} ] — Subject · {meta.scene}</p>
                 <h1 className={s.pageTitle}>{meta.key}<span>{meta.ko}</span></h1>
                 <p className={s.pageDesc}>{meta.description}</p>
             </header>
