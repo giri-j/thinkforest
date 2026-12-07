@@ -1,16 +1,130 @@
-/* 다크 컬럼 안의 밝은 문서. 케이스 페이지들은 Tailwind 색을 직접 지정하지만,
-   상속에 기대는 글자는 .desk의 밝은 잉크색을 받으므로 여기서 어두운 색으로 되돌린다. */
+/* 케이스 스터디 8편 — 다크 컬럼과 같은 숲 톤으로.
+   각 페이지는 Tailwind의 밝은 색(흰 배경, 진녹 글자, 파스텔 카드)을 직접 칠해 두었다.
+   페이지를 하나하나 고치는 대신, 이 영역(.paper) 안에서만 그 색 클래스들을 어두운 톤으로 덮어쓴다.
+   .paper를 앞에 붙여 Tailwind 한 단계보다 우선한다. 색 값은 desk.module.css의 --ink/--gold 계열을 따른다. */
 .paper {
+  --cs-ink: var(--ink, #f2ede3);
+  --cs-ink2: var(--ink2, rgba(242, 237, 227, 0.74));
+  --cs-grey: var(--grey, rgba(242, 237, 227, 0.46));
+  --cs-line: var(--line, rgba(242, 237, 227, 0.11));
+  --cs-rule: rgba(242, 237, 227, 0.2);
+  --cs-gold: var(--gold, #e1b970);
+  --cs-panel: rgba(242, 237, 227, 0.035);
+  --cs-panel2: rgba(242, 237, 227, 0.06);
+
   position: relative;
-  margin: 28px 0 0;
-  background: #fff;
-  color: #1c2e24;
-  font-family: 'Pretendard Variable', Pretendard, var(--font-tf-sans), sans-serif;
+  margin: 12px 0 0;
+  color: var(--cs-ink);
+  font-family: var(--sans, 'Pretendard Variable', Pretendard, sans-serif);
   word-break: keep-all;
 }
-/* 페이지 안의 '리스트로 돌아가기' 띠: 화면 고정 대신 종이 상단에 붙인다 */
+.paper ::selection { background: var(--cs-gold); color: #0b0f0c; }
+
+/* 페이지 안의 '리스트로 돌아가기' 띠: 화면 고정 대신 영역 상단에 붙인다 */
 .paper > div > nav:first-child { position: absolute; top: 0; left: 0; }
-.paper ::selection { background: #e1b970; color: #0b0f0c; }
+
+/* ---------- 바탕 ---------- */
+.paper > div { background: transparent !important; } /* 페이지 전체를 감싼 bg-white */
+.paper :global(.bg-white),
+.paper :global(.bg-\[\#F8F9FA\]),
+.paper :global(.bg-\[\#F8FAFC\]),
+.paper :global(.bg-\[\#F1F5F9\]),
+.paper :global(.bg-slate-100),
+.paper :global(.bg-secondary),
+.paper :global(.bg-secondary\/10),
+.paper :global(.bg-secondary\/20),
+.paper :global(.bg-slate-900\/5),
+.paper :global(.bg-brand-dark\/5),
+.paper :global(.bg-blue-900\/5) { background-color: var(--cs-panel); }
+/* 히어로 띠(맨 위 회색 구역)는 바탕과 같게 — 구분은 아래 선으로 */
+.paper > div > section:first-of-type { background: transparent; }
+
+/* 강조 카드(원래 진녹 카드) — 어두운 바탕 위에서 금빛이 살짝 도는 판으로 */
+.paper :global(.bg-brand-dark) { background-color: rgba(225, 185, 112, 0.07); box-shadow: inset 0 0 0 1px rgba(225, 185, 112, 0.22); }
+.paper :global(.bg-black\/20) { background-color: rgba(0, 0, 0, 0.28); }
+
+/* 파스텔 카드 → 같은 색을 아주 옅게 */
+.paper :global(.bg-red-50) { background-color: rgba(248, 113, 113, 0.08); }
+.paper :global(.bg-blue-50),
+.paper :global(.bg-blue-50\/30),
+.paper :global(.bg-\[\#F0F4FF\]),
+.paper :global(.bg-\[\#F8F5FF\]) { background-color: rgba(129, 140, 248, 0.08); }
+.paper :global(.bg-orange-50),
+.paper :global(.bg-\[\#FFF9F0\]) { background-color: rgba(251, 146, 60, 0.08); }
+.paper :global(.bg-emerald-50),
+.paper :global(.bg-emerald-50\/50),
+.paper :global(.bg-emerald-100),
+.paper :global(.bg-\[\#F2FBF9\]),
+.paper :global(.bg-\[\#F0FDF4\]) { background-color: rgba(52, 211, 153, 0.08); }
+
+/* 원래 진녹(primary) 색 면 → 금색 */
+.paper :global(.bg-primary) { background-color: var(--cs-gold); color: #0b0f0c; }
+.paper :global(.bg-primary\/5) { background-color: rgba(225, 185, 112, 0.06); }
+.paper :global(.bg-primary\/10) { background-color: rgba(225, 185, 112, 0.12); }
+.paper :global(.bg-warm\/10) { background-color: rgba(225, 185, 112, 0.1); }
+.paper :global(.bg-white\/10) { background-color: rgba(242, 237, 227, 0.08); }
+.paper :global(.bg-white\/20) { background-color: rgba(242, 237, 227, 0.12); }
+
+/* ---------- 글자 ---------- */
+.paper :global(.text-brand-dark),
+.paper :global(.text-slate-900),
+.paper :global(.text-slate-700),
+.paper :global(.text-blue-900),
+.paper :global(.text-emerald-800) { color: var(--cs-ink); }
+.paper :global(.text-secondary-foreground) { color: var(--cs-ink2); }
+.paper :global(.text-gray-400),
+.paper :global(.text-gray-500),
+.paper :global(.text-slate-400) { color: var(--cs-grey); }
+.paper :global(.text-white) { color: var(--cs-ink); }
+.paper :global(.text-primary) { color: var(--cs-gold); }
+.paper :global(.bg-primary.text-white),
+.paper :global(.bg-primary .text-white) { color: #0b0f0c; }
+/* 진한 원색 글자 → 어두운 바탕에서 읽히는 밝은 톤 */
+.paper :global(.text-\[\#6366F1\]) { color: #a5b4fc; }
+.paper :global(.text-blue-600),
+.paper :global(.text-blue-700) { color: #93c5fd; }
+.paper :global(.text-emerald-600),
+.paper :global(.text-emerald-500) { color: #6ee7b7; }
+.paper :global(.text-orange-600),
+.paper :global(.text-orange-500) { color: #fdba74; }
+.paper :global(.text-red-500) { color: #fca5a5; }
+
+/* ---------- 선 ---------- */
+.paper :global(.border-border),
+.paper :global(.border-border\/50),
+.paper :global(.border-slate-900),
+.paper :global(.border-slate-900\/10),
+.paper :global(.border-brand-dark\/10),
+.paper :global(.border-blue-900\/10),
+.paper :global(.border-white) { border-color: var(--cs-line); }
+.paper :global(.border-primary) { border-color: var(--cs-gold); }
+.paper :global(.border-primary\/10) { border-color: rgba(225, 185, 112, 0.22); }
+.paper :global(.border-red-100) { border-color: rgba(248, 113, 113, 0.2); }
+.paper :global(.border-blue-200) { border-color: rgba(129, 140, 248, 0.22); }
+.paper :global(.border-orange-100),
+.paper :global(.border-orange-200) { border-color: rgba(251, 146, 60, 0.22); }
+.paper :global(.border-emerald-100) { border-color: rgba(52, 211, 153, 0.2); }
+.paper :global(.border-\[\#6366F1\]\/10) { border-color: rgba(129, 140, 248, 0.22); }
+
+/* ---------- 마우스 올렸을 때 ---------- */
+.paper :global(.hover\:bg-primary:hover),
+.paper :global(.group:hover .group-hover\:bg-primary) { background-color: var(--cs-gold); }
+.paper :global(.hover\:text-white:hover),
+.paper :global(.group:hover .group-hover\:text-white) { color: #0b0f0c; }
+.paper :global(.hover\:text-primary:hover) { color: var(--cs-gold); }
+.paper :global(.hover\:border-primary:hover) { border-color: var(--cs-gold); }
+/* 원색 버튼(주황·초록·남색) 위 글자는 원래 흰색 그대로 */
+.paper :global(.group:hover .group-hover\:bg-orange-500 .group-hover\:text-white),
+.paper :global(.group:hover .group-hover\:bg-emerald-600 .group-hover\:text-white),
+.paper :global(.group:hover .group-hover\:bg-\[\#6366F1\] .group-hover\:text-white),
+.paper :global(.group:hover .group-hover\:bg-orange-500.group-hover\:text-white),
+.paper :global(.group:hover .group-hover\:bg-emerald-600.group-hover\:text-white),
+.paper :global(.group:hover .group-hover\:bg-\[\#6366F1\].group-hover\:text-white) { color: #fff; }
+
+/* 상단 '리스트로 돌아가기' 버튼 — 반투명 흰 알약 → 어두운 유리 */
+.paper :global(.bg-white\/80) { background-color: rgba(11, 15, 12, 0.72); color: var(--cs-ink); box-shadow: inset 0 0 0 1px var(--cs-rule); }
+.paper :global(.bg-white\/80:hover) { background-color: var(--cs-gold); color: #0b0f0c; }
+
 @media (max-width: 760px) {
-  .paper { margin-top: 16px; }
+  .paper { margin-top: 8px; }
 }
