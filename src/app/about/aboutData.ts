@@ -109,6 +109,7 @@ export const COMPANIES: Record<CompanyKey, { name: string; logo: string; ratio: 
 
 export type FeaturedCase = {
     company: CompanyKey
+    rank: number // About '걸어온 길' 목록 순번(1 = 맨 위). 대략 최신이 위로, 순서는 직접 정한 대로
     id: string
     href?: string
     tag: string
@@ -127,6 +128,7 @@ export const featuredCases: FeaturedCase[] = [
         tag: 'Platform',
         org: "스타트업 'N사' · 자사 서비스",
         title: '통합 메시지 플랫폼 기획',
+        rank: 5,
         company: 'nitsoft',
         problem: '낡은 서비스, 매출은 있지만 이익이 거의 없는 구조',
         approach: '채널별 정책을 고객 언어로 재분류하고 승인·과금·로그를 하나로',
@@ -139,6 +141,7 @@ export const featuredCases: FeaturedCase[] = [
         tag: 'Content · Commerce',
         org: "패션 커머스 스타트업 'G사'",
         title: "여성의류 플랫폼 'CELLOOK' 기획전 시스템 구축",
+        rank: 8,
         company: 'greengrey',
         problem: '입점몰을 끌어들일 매력도, 플랫폼의 수익 모델도 없음',
         approach: '공유하기 쉬운 웹 기획전 + 카카오톡 채널 메시지로 트래픽 확보',
@@ -151,6 +154,7 @@ export const featuredCases: FeaturedCase[] = [
         tag: 'O4O · Operation',
         org: "대기업 'L그룹' e커머스 사업부",
         title: "O4O 서비스 '스마트픽' 운영 기획",
+        rank: 13,
         company: 'lotteon',
         problem: '매장 매니저가 상품마다 체크를 놓쳐 서비스가 돌지 않음',
         approach: '상품 단위 체크를 카테고리 단위 기본값으로, 알림은 카카오톡 자동화로',
@@ -163,6 +167,7 @@ export const featuredCases: FeaturedCase[] = [
         tag: 'New Service',
         org: 'Revind · 기획 총괄',
         title: '멀티링크 서비스 Re:vind',
+        rank: 7,
         company: 'nitsoft',
         problem: '도메인 지식 없이 강력한 선발주자가 있는 시장에 진입',
         approach: '경쟁사 역기획으로 꾸미기 자유도와 쇼핑몰 친화 기능에 집중',
@@ -174,6 +179,7 @@ export const featuredCases: FeaturedCase[] = [
         tag: 'Brand Launch',
         org: "스타트업 'N사' · 브랜드 사업",
         title: "미국 헤리티지 브랜드 '마우이앤선즈' 코리아 런칭",
+        rank: 2,
         company: 'nestbrands',
         problem: '미국 서프 헤리티지 브랜드를 한국에서 0부터 다시 시작',
         approach: '서브라이선스 계약부터 자사몰, 상품·배송·교환·적립금·회원 정책까지 직접 설계',
@@ -186,6 +192,7 @@ export const featuredCases: FeaturedCase[] = [
         tag: 'SI · PM',
         org: "대기업 'S'건설사 · 약 1억 원 규모",
         title: '대기업 DX 교육 플랫폼 리뉴얼',
+        rank: 3,
         company: 'nitsoft',
         problem: '폐쇄적인 구조와 일방향 교육 경험, 낯선 건설 도메인',
         approach: '발주사의 언어를 먼저 익히고, 권한 체계와 양방향 소통 구조를 재설계',
@@ -194,11 +201,12 @@ export const featuredCases: FeaturedCase[] = [
     },
 ]
 
-export type OtherProject = { title: string; company: CompanyKey; org: string; tag: string; note: string; metric?: string; href?: string } // metric이 있으면 About 목록에 한 줄 설명으로 나온다
+export type OtherProject = { title: string; company: CompanyKey; rank: number; org: string; tag: string; note: string; metric?: string; href?: string } // metric이 있으면 About 목록에 한 줄 설명으로 나온다
 
 export const otherProjects: OtherProject[] = [
     {
         title: '작가 매칭 서비스 Art:ch',
+        rank: 6,
         company: 'nitsoft',
         org: '기획 총괄',
         tag: 'Service',
@@ -207,6 +215,7 @@ export const otherProjects: OtherProject[] = [
     },
     {
         title: '통합 마케팅/디자인 플랫폼 서비스 기획',
+        rank: 1,
         company: 'nestbrands',
         org: '약 1억 원 규모',
         tag: 'Platform · AI',
@@ -214,6 +223,7 @@ export const otherProjects: OtherProject[] = [
     },
     {
         title: '자산운용사 홈페이지 구축',
+        rank: 4,
         company: 'nitsoft',
         org: '약 1천만 원 규모',
         tag: 'Web',
@@ -221,7 +231,8 @@ export const otherProjects: OtherProject[] = [
     },
     {
         title: '대기업 투자 유치 IR 자료 작성',
-        company: 'greengrey',
+        rank: 10,
+        company: 'lunasoft',
         metric: '30억 투자 유치 성공',
         org: "패션 커머스 스타트업 'G사'",
         tag: 'IR',
@@ -229,7 +240,8 @@ export const otherProjects: OtherProject[] = [
         href: '/about/case-study/green-gray',
     },
     {
-        title: '대기업 커머스 주문완료율 개선',
+        title: '대기업 커머스 주문수행율 개선',
+        rank: 14,
         company: 'lotteon',
         metric: '대규모 비용 절감 및 매장-고객-사측 win-win 구조',
         org: "대기업 'L그룹'",
@@ -239,6 +251,7 @@ export const otherProjects: OtherProject[] = [
     },
     {
         title: "대기업 '한 시간 배송' 서비스 런칭",
+        rank: 11,
         company: 'lotteon',
         org: "대기업 'L그룹' 그룹 TF",
         tag: 'New Service',
@@ -246,6 +259,7 @@ export const otherProjects: OtherProject[] = [
     },
     {
         title: '대기업 QR 픽업 서비스 및 라이브커머스 파일럿 테스트',
+        rank: 12,
         company: 'lotteon',
         org: "대기업 'L그룹' 백화점 파견",
         tag: 'O4O',
@@ -253,6 +267,7 @@ export const otherProjects: OtherProject[] = [
     },
     {
         title: '커머스 회사 반복업무 자동화',
+        rank: 9,
         company: 'greengrey',
         org: "패션 커머스 스타트업 'G사'",
         tag: 'Automation',

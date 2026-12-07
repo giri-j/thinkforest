@@ -25,11 +25,11 @@ const ArrowIcon = () => (
   </svg>
 )
 
-/* 프로젝트 목록 한 줄 — 대표 프로젝트와 그 외를 같은 표에 싣는다 */
+/* 프로젝트 목록 한 줄 — 대표 프로젝트와 그 외를 같은 표에 싣고, 순번(rank)대로 세운다 */
 const WORK = [
-  ...featuredCases.map((c) => ({ title: c.title, company: c.company, org: c.org, tag: c.tag, note: c.metric, href: c.href })),
-  ...otherProjects.map((p) => ({ title: p.title, company: p.company, org: p.org, tag: p.tag, note: p.metric ?? '', href: p.href })),
-]
+  ...featuredCases.map((c) => ({ title: c.title, company: c.company, rank: c.rank, org: c.org, tag: c.tag, note: c.metric, href: c.href })),
+  ...otherProjects.map((p) => ({ title: p.title, company: p.company, rank: p.rank, org: p.org, tag: p.tag, note: p.metric ?? '', href: p.href })),
+].sort((a, b) => a.rank - b.rank) // 순번(rank) 순 — 대략 최신이 위로
 
 /* 회사 로고 — 가로로 긴 로고와 짧은 로고가 비슷한 무게로 보이게 넓이(가로×세로)를 맞춘다 */
 const CompanyLogo = ({ k }: { k: CompanyKey }) => {
