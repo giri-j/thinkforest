@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import NavigationLoader from "@/components/NavigationLoader";
+import PullCordLamp from "@/components/PullCordLamp";
 import { config } from "@/lib/config";
 
 // 고운바탕: Google 폰트 사본(src/fonts/google) — 빌드 때 Google에 접속하지 않는다. html의 font-gowun 클래스가 --font-gowun을 준다.
@@ -33,6 +34,9 @@ export const viewport: Viewport = {
   themeColor: "#0b0f0c",
 };
 
+// 배경 조명: 화면이 그려지기 전에 저장된 선택을 <html data-light>에 적는다 (새로고침할 때 번쩍이지 않게)
+const LIGHT_SCRIPT = `(function(){var v="on";try{if(localStorage.getItem("tf-light")==="off")v="off"}catch(e){}document.documentElement.setAttribute("data-light",v)})()`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -41,6 +45,7 @@ export default function RootLayout({
   return (
     <html lang="ko" className="font-gowun" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: LIGHT_SCRIPT }} />
         {/* 기본 서체: 글꼴 서버에 미리 연결해 두고, 쓰인 글자 묶음만 받는 Pretendard Variable */}
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
         <link rel="stylesheet" href={PRETENDARD_CSS} />
@@ -50,6 +55,7 @@ export default function RootLayout({
         {children}
         <Footer />
         <NavigationLoader />
+        <PullCordLamp />
       </body>
     </html>
   );

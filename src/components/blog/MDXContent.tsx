@@ -3,6 +3,7 @@ import path from 'path'
 import { imageSize } from 'image-size'
 import { getImageProps } from 'next/image'
 import { MDXRemote } from 'next-mdx-remote/rsc'
+import remarkGfm from 'remark-gfm'
 
 /* 본문 이미지: 실제 가로·세로를 적어 두고(늦게 떠도 글이 밀리지 않게), 화면 근처에 올 때 받는다.
    public 안의 파일은 빌드할 때 크기를 읽는다. 바깥 주소나 읽을 수 없는 파일은 크기 없이 그대로 둔다. */
@@ -49,12 +50,15 @@ const components = {
     h2: (props: HProps) => <h2 id={generateId(props.children)} {...props} />,
     h3: (props: HProps) => <h3 id={generateId(props.children)} {...props} />,
     img: BodyImage,
+    // 표는 감싸는 칸 안에서만 가로로 밀리게 — 좁은 화면에서 페이지 전체가 옆으로 밀리지 않도록
+    table: (props: React.TableHTMLAttributes<HTMLTableElement>) => <div className="mdx-table"><table {...props} /></div>,
 }
 
 export default function MDXContent({ content }: { content: string }) {
     return (
         <div className="mdx-content">
-            <MDXRemote source={content} components={components} />
+            {/* remark-gfm: 마크다운 표(| a | b |)와 취소선 등을 쓸 수 있게 */}
+            <MDXRemote source={content} components={components} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
         </div>
     )
 }

@@ -98,7 +98,8 @@ export default function AboutForest() {
       <section className={f.sec}>
         <p className={f.statement} data-rv>
           {pull.split(new RegExp(`(${pullKeep.join('|')})`)).map((part, i) =>
-            pullKeep.includes(part) ? part : part && <span key={i}>{part}</span>,
+            part === '숫자로 증명하는 것' ? <ReadAlong key={i} text={part} delay={0.3} /> // 맨 위 소개 문장과 같은 따라 읽기 강조
+              : pullKeep.includes(part) ? part : part && <span key={i}>{part}</span>,
           )}
         </p>
         <div className={f.services}>

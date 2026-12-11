@@ -1,0 +1,76 @@
+/* 배경 조명 풀코드 — 오른쪽 가장자리 여백 가운데에 매달린 작은 전등.
+   켜짐/꺼짐 모습은 html[data-light]만 보고 정한다. 그래야 새로고침 때 전등도 번쩍이지 않는다. */
+
+.root {
+  --lamp-line: #1c2e24;
+  --lamp-shade: #1c2e24;
+  --lamp-bulb: #f5c542;
+  --lamp-glow: 0.75;
+
+  display: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 30;
+  /* 여백의 폭 = (화면 − 콘텐츠) ÷ 2. 콘텐츠 폭은 ForestFrame의 w-[88vw] max-w-[1200px]와 같다 */
+  width: calc((100% - min(88vw, 1200px)) / 2);
+  justify-content: center;
+  pointer-events: none; /* 전등 자리는 눌러도 통과하고, 손잡이만 눌린다 */
+}
+:global(html[data-light='off']) .root {
+  --lamp-line: rgba(242, 237, 227, 0.5);
+  --lamp-shade: #1f2a22;
+  --lamp-bulb: #6f736b;
+  --lamp-glow: 0;
+}
+@media (min-width: 1280px) {
+  .root { display: flex; }
+}
+
+.lamp { position: relative; flex: none; width: 64px; height: 190px; }
+.svg { position: absolute; inset: 0; overflow: visible; }
+
+.line { fill: none; stroke: var(--lamp-line); stroke-width: 1.4; stroke-linecap: round; transition: stroke 0.6s ease; }
+.shade { fill: var(--lamp-shade); stroke: var(--lamp-line); stroke-width: 1.4; stroke-linejoin: round; transition: fill 0.6s ease, stroke 0.6s ease; }
+.bulb { fill: var(--lamp-bulb); transition: fill 0.3s ease; }
+.glow { opacity: var(--lamp-glow); transition: opacity 0.4s ease; }
+
+.handle {
+  position: absolute;
+  left: 28px; /* 줄(x=46)이 손잡이 가운데를 지난다 */
+  top: 138px;
+  width: 36px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  cursor: grab;
+  pointer-events: auto;
+  transform-origin: 50% 10px; /* 줄과 이어지는 곳을 축으로 기운다 */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.handle:active { cursor: grabbing; }
+.handle:focus-visible { outline: 2px solid var(--lamp-line); outline-offset: -2px; }
+
+/* 나무 구슬 모양 손잡이 */
+.knob {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 11px;
+  height: 22px;
+  margin-left: -5.5px;
+  border-radius: 5px 5px 7px 7px;
+  background: #e1b970;
+  box-shadow: inset 0 0 0 1.2px var(--lamp-line);
+  transition: transform 0.2s ease;
+}
+.handle:hover .knob { transform: scale(1.12); }
+
+@media (prefers-reduced-motion: reduce) {
+  .line, .shade, .bulb, .glow, .knob { transition: none; }
+}

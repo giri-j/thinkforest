@@ -2,7 +2,8 @@
 
 .page {
   min-height: 100vh;
-  background: #a9ac9f;
+  background-color: var(--gutter-bg, #a9ac9f); /* 배경 조명(PullCordLamp)으로 바뀌는 가장자리 색 — 값은 globals.css */
+  transition: background-color 0.6s ease;
   font-family: var(--font-tf-sans), 'Noto Sans KR', sans-serif;
   font-size: 15px;
   line-height: 1.65;
@@ -82,6 +83,7 @@
   .seed, .film { animation: none; }
   .layer { transition: none; }
   .reveal { opacity: 1; transform: none; }
+  .page { transition: none; }
 }
 
 /* ================= practice2 ================= */

@@ -313,6 +313,13 @@
 .body blockquote::before, .body blockquote::after { content: ''; display: block; width: 36px; height: 1px; background: var(--gold); margin: 0 auto 20px; }
 .body blockquote::after { margin: 20px auto 0; }
 .body hr { border: 0; height: 1px; background: var(--line); margin: 3.2em auto; width: 40%; }
+/* 표 — 가로선만 긋는 조용한 표. 좁은 화면에서는 표 안에서 가로로 밀어 본다 */
+.body :global(.mdx-table) { margin: 0 0 2em; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.body table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.65; }
+.body thead th { font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); text-align: left; padding: 0 16px 12px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.body tbody td { padding: 13px 16px 13px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: rgba(242, 237, 227, 0.82); }
+.body tbody td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.body tbody tr:last-child td { border-bottom: 0; }
 .body pre { margin: 2em 0; padding: 22px 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; font-family: var(--mono); font-size: 13px; line-height: 1.7; overflow-x: auto; }
 .body code { font-family: var(--mono); font-size: 0.86em; background: var(--panel); padding: 0.1em 0.4em; border-radius: 3px; }
 .body pre code { background: none; padding: 0; font-size: inherit; }
