@@ -183,6 +183,8 @@ export default function ContactSection() {
   const [touched, setTouched] = useState<Partial<Record<FieldKey, boolean>>>({});
   const [submitted, setSubmitted] = useState(false);
   const [status, setStatus] = useState<Status>('idle');
+  // 직전 전송이 실패했는지 — 다시 보내는 동안에도 실패 안내를 그대로 둬서, 안내가 사라졌다 나타나며 아래(보내기 버튼)가 튀지 않게 한다
+  const [failed, setFailed] = useState(false);
   const [sentAs, setSentAs] = useState<{ name: string; email: string; topic: string } | null>(null);
   const [website, setWebsite] = useState(''); // 허니팟
   const startedAt = useRef<number>(0);
@@ -245,11 +247,13 @@ export default function ContactSection() {
         if (!res.ok || !data.ok) throw new Error('send_failed');
         setSentAs({ name: f.name.trim(), email: f.email.trim(), topic: f.topic });
         setStatus('sent');
+        setFailed(false);
         try {
           window.localStorage.removeItem(DRAFT_KEY);
         } catch {}
       } catch {
         setStatus('error');
+        setFailed(true);
       }
     },
     [errors, f, status, website],
@@ -260,6 +264,7 @@ export default function ContactSection() {
     setTouched({});
     setSubmitted(false);
     setStatus('idle');
+    setFailed(false);
     setSentAs(null);
     startedAt.current = Date.now();
   };
@@ -502,7 +507,7 @@ export default function ContactSection() {
               </label>
               {show('consent') && <p className={s.err}>{errors.consent}</p>}
 
-              {status === 'error' && (
+              {failed && (
                 <div className={s.errorBox} role="alert">
                   <strong>전송에 실패했어요.</strong> 적어주신 내용은 그대로 남아 있어요. 잠시 후 다시 시도하시거나{' '}
                   <a href={fallbackMail}>메일 앱으로 이어서 보내기</a>를 눌러주세요.
@@ -510,14 +515,18 @@ export default function ContactSection() {
               )}
 
               <div className={s.actions}>
-                <button type="submit" className={`${s.pill} ${s.send}`} disabled={status === 'sending'}>
-                  {status === 'sending' ? (
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
-                      보내는 중 <ConveyorLoop size="sm" tone="ink" label="보내는 중" />
-                    </span>
-                  ) : (
-                    '제안 보내기 →'
-                  )}
+                {/* 키캡 버튼 — 큰 기계식 키 하나. 누르면 키가 쑥 내려갔다가 놓으면 통 튀어 오른다. 보내는 동안은 눌린 채로 있다 */}
+                <button type="submit" className={s.key} disabled={status === 'sending'}>
+                  <span className={s.keyCap}>
+                    <span className={s.keyLegend} aria-hidden="true">↵</span>
+                    {status === 'sending' ? (
+                      <span className={s.keyLabel}>
+                        보내는 중 <ConveyorLoop size="sm" tone="ink" label="보내는 중" />
+                      </span>
+                    ) : (
+                      <span className={s.keyLabel}>제안 보내기</span>
+                    )}
+                  </span>
                 </button>
               </div>
 

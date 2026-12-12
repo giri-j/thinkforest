@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import MagneticLink from '@/components/forest/MagneticLink'
+import CircleLink from '@/components/forest/CircleLink'
 import { FIELDS, PROJECTS, projectsByField, type Field, type Project } from './portfolioData'
 import FieldBar from '@/components/portfolio/FieldBar'
 import ProjectIndex from '@/components/portfolio/ProjectIndex'
@@ -54,15 +54,16 @@ export default function PortfolioPage() {
                 </section>
             ))}
 
-            <section className={f.cta}>
-                <div>
+            {/* About과 같은 끝맺음 — 문구 + 오른쪽 둥근 Contact 버튼, 아래에 잘린 GIRI’s THINKFOREST */}
+            <section className={`${f.cta} ${f.ctaCrop}`}>
+                <div className={f.ctaText}>
                     <p className={s.eyebrow} data-rv>Walk Together</p>
                     <p className={f.ctaTitle} data-rv style={{ ['--d' as string]: 1 }}>같이 기획할 일이 있다면</p>
-                    <div className={p.ctaRow} data-rv style={{ ['--d' as string]: 2 }}>
-                        <MagneticLink href="/contact" className={f.pill}>Contact →</MagneticLink>
-                    </div>
+                    <p className={f.ctaBtnRow} data-rv style={{ ['--d' as string]: 2 }}>
+                        <CircleLink href="/contact" label="Contact" repeat={6} />
+                    </p>
                 </div>
-                <GiriMark />
+                <GiriMark cropped />
             </section>
         </Reveal>
     )

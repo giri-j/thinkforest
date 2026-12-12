@@ -16,6 +16,7 @@ import MagneticLink from './MagneticLink'
 import SlotNumber from './SlotNumber'
 import ReadAlong from './ReadAlong'
 import GiriMark from './GiriMark'
+import CircleLink from './CircleLink'
 import AboutBadge from './AboutBadge'
 
 /* 자석 버튼의 화살표 — 글자색(currentColor)을 따라 금색 ↔ 검정으로 바뀐다 */
@@ -152,8 +153,8 @@ export default function AboutForest() {
       </section>
 
       {/* 연락 */}
-      <section className={f.cta}>
-        <div>
+      <section className={`${f.cta} ${f.ctaCrop}`}>
+        <div className={f.ctaText}>
           <p className={d.eyebrow} data-rv>{ctaCopy.eyebrow}</p>
           <p className={f.ctaTitle} data-rv style={{ ['--d' as string]: 1 }}>
             {ctaCopy.titleLines[0]}<br /><span>{ctaCopy.titleLines[1]}</span>
@@ -161,10 +162,10 @@ export default function AboutForest() {
           <p className={f.ctaBody} data-rv style={{ ['--d' as string]: 2 }}>{ctaCopy.body}</p>
           {/* 자석 버튼 — 등장 효과(data-rv)의 transform과 겹치지 않게 등장은 감싼 p가 맡는다 */}
           <p className={f.ctaBtnRow} data-rv style={{ ['--d' as string]: 3 }}>
-            <MagneticLink href="/contact" className={f.pill}>{ctaCopy.button} →</MagneticLink>
+            <CircleLink href="/contact" label={ctaCopy.button} />
           </p>
         </div>
-        <GiriMark />
+        <GiriMark cropped />
       </section>
     </div>
   )

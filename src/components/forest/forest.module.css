@@ -118,7 +118,11 @@
 /* ---------- CTA (홈 엔딩 문법) ---------- */
 .cta { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 48px; margin-top: 128px; padding: 88px var(--px); overflow: hidden; border-top: 1px solid var(--line); }
 /* GIRI 오른쪽 위 빛줄기(SideRays) 자리 — 영역 오른쪽 절반을 덮고, 글자와 버튼보다 뒤에 깔린다 */
-.ctaRays { position: absolute; top: 0; right: 0; width: 62%; height: 100%; z-index: 0; pointer-events: none; }
+.ctaRays {
+  position: absolute; top: 0; right: 0; width: 62%; height: 100%; z-index: 0; pointer-events: none;
+  /* 빛 영역의 왼쪽 끝이 칼로 자른 듯 보이지 않게, 왼쪽 40%에 걸쳐 서서히 사라지게 한다 */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 40%); mask-image: linear-gradient(to right, transparent, #000 40%);
+}
 .cta > div:not(.ctaRays), .page .ctaMark { position: relative; z-index: 1; }
 /* 오른쪽 큰 이름 GIRI — 글자 모양으로 귤·바다 사진을 오려 내고(background-clip: text), 사진을 아주 천천히 옮겨 흘러가는 느낌을 준다 */
 .page .ctaMark {
@@ -133,6 +137,34 @@
 }
 @keyframes ctaPan { from { background-position: 0% 18%; } to { background-position: 100% 72%; } }
 @media (prefers-reduced-motion: reduce) { .page .ctaMark { animation: none; background-position: 50% 45%; } }
+/* About — 잘린 큰 이름(Oversized Wordmark Footer): 문구는 위에, 'GIRI’s + 눕힌 THINKFOREST'는 아래에서 폭을 꽉 채우고
+   아래쪽이 섹션 끝에 잘린다. 크기는 섹션 폭(cqw)을 따르고, 안쪽 크기는 모두 큰 글자(em) 기준.
+   바로 뒤 서명 줄은 위 여백 없이 붙여 잘린 선이 곧 서명 줄의 윗선이 되게 한다 */
+.ctaCrop { grid-template-columns: 1fr; gap: 64px; padding-bottom: 0; container-type: inline-size; }
+.wordmark {
+  position: relative; z-index: 1; justify-self: center;
+  display: flex; align-items: flex-end; gap: 0.05em;
+  font-size: 39cqw; margin-bottom: -0.2em; /* 아래 0.2em이 섹션 밖으로 나가 잘린다 */
+}
+.page .ctaMarkCrop {
+  justify-self: auto; white-space: nowrap; font-size: 1em; line-height: 0.74; letter-spacing: -0.05em;
+  margin: -0.16em 0 0; padding: 0.16em 0.04em 0 0; /* 줄 높이를 줄여도 글자 윗부분이 잘리지 않게 위로 공간을 더 준다 */
+  /* 글자 안의 사진·흐르는 효과는 빼고 단색으로 */
+  color: var(--ink); background: none; -webkit-background-clip: border-box; background-clip: border-box;
+  filter: none; animation: none;
+}
+/* 눕힌 THINKFOREST — 아래에서 위로 읽히고, 잘리는 선 위에서 글자 윗선까지를 채운다 */
+.wordmarkSide {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font-family: var(--head); font-weight: 800; font-size: 0.077em; line-height: 0.8; letter-spacing: 0.01em;
+  color: var(--ink); white-space: nowrap;
+  margin-bottom: calc(0.2em / 0.077 + 0.1em); /* 잘리는 선(0.2em) 바로 위에서 시작 */
+}
+/* 문구는 왼쪽, 둥근 버튼은 오른쪽 */
+.ctaText { display: grid; grid-template-columns: 1fr auto; column-gap: 48px; align-items: start; }
+.ctaText > * { grid-column: 1; }
+.page .ctaText .ctaBtnRow { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+.page:has(.ctaCrop) + :global(footer) { margin-top: 0; }
 .cta::before { content: ''; position: absolute; right: -10%; top: 50%; width: 60%; aspect-ratio: 1; transform: translateY(-50%); background: radial-gradient(circle, rgba(225, 185, 112, 0.16), transparent 62%); pointer-events: none; }
 .page .ctaTitle { position: relative; margin: 0 0 20px; font-family: var(--head); font-weight: 600; font-size: clamp(26px, 3.2vw, 44px); line-height: 1.35; letter-spacing: -0.035em; color: var(--ink); }
 .ctaTitle span { color: var(--gold); }
@@ -140,6 +172,28 @@
 .page .ctaBtnRow { position: relative; margin: 0; }
 .pill { position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border: 1px solid rgba(225, 185, 112, 0.7); border-radius: 999px; color: var(--gold); font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; transition: background 0.3s, color 0.3s; }
 .pill:hover { background: var(--gold); color: #0b0f0c; }
+/* 둥근 화살표 버튼 (About 맨 아래 '경력기술서 요청하기') — 가운데 금색 원 + 대각선 화살표,
+   원 바깥을 버튼 이름이 둥글게 감싸고 계속 돈다. 마우스를 올리면 원이 밝아지고 화살표가 오른쪽 위로 살짝 나간다 */
+.page .circleBtn { /* .column a(글자색 물려받기)보다 우선하도록 .page를 앞에 */
+  position: relative; display: inline-block; width: 230px; height: 230px; border-radius: 50%;
+  color: var(--ink);
+}
+.circleBtn > span:not(.circleDot) { position: relative; width: 100%; height: 100%; justify-content: center; } /* 자석 효과가 감싸는 안쪽 */
+.circleRing { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: ringSpin 16s linear infinite; }
+.circleRing text { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; fill: var(--ink2); }
+@keyframes ringSpin { to { transform: rotate(360deg); } }
+.circleDot {
+  display: flex; align-items: center; justify-content: center;
+  width: 144px; height: 144px; border-radius: 50%;
+  background: var(--gold); color: #0b0f0c; transition: background 0.3s;
+}
+.circleArrow { width: 38px; height: 38px; transition: transform 0.45s var(--ease, cubic-bezier(0.19, 1, 0.22, 1)); }
+.page .circleBtn:hover { opacity: 1; }
+.circleBtn:hover .circleDot { background: #f0cf8e; }
+.circleBtn:hover .circleArrow { transform: translate(4px, -4px); }
+.circleBtn:hover .circleRing text { fill: var(--gold); }
+.circleBtn:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .circleRing { animation: none; } }
 /* 누를 수 있다는 암시 — 홈의 황금 사과와 같은 언어: 3초마다 금색 테두리가 빛을 머금고 한 번 퍼지며 사라진다.
    알약 모양이라 가로·세로 배율을 달리해 사방으로 비슷한 폭만큼 번지게. 마우스를 올리면 멈춘다 (transform · opacity만) */
 .pillHint::after {
@@ -174,5 +228,8 @@
   .services { grid-template-columns: 1fr; gap: 32px; margin-top: 44px; }
   .cta { grid-template-columns: 1fr; gap: 40px; margin-top: 88px; padding: 64px var(--px); }
   .page .ctaMark { justify-self: start; font-size: clamp(72px, 30vw, 150px); }
-  .ctaRays { width: 100%; height: 60%; top: auto; bottom: 0; }
+  .ctaRays { width: 100%; height: 60%; top: auto; bottom: 0; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40%); mask-image: linear-gradient(to bottom, transparent, #000 40%); } /* 모바일은 위쪽 끝을 흐리게 */
+  .ctaCrop { gap: 48px; padding-bottom: 0; }
+  .ctaText { grid-template-columns: 1fr; }
+  .page .ctaText .ctaBtnRow { grid-column: 1; grid-row: auto; justify-self: end; margin-top: 8px; }
 }

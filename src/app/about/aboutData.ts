@@ -21,7 +21,7 @@ export const stats: Stat[] = [
     { value: '12', unit: '년', label: '커머스 현장부터 사업까지' },
     { value: '30', unit: '억', label: 'IR자료 작성, 투자 유치 성공' },
     { value: '200', unit: '%', label: '교육 플랫폼 월간 활성 사용자 증가' },
-    { value: '150,000,000', unit: '₩/월', label: '대기업 커머스 비용 손실 감축' },
+    { value: '150,000,000', unit: '₩/월', label: '대기업 커머스 비용 절감' },
 ]
 
 export const principles = [

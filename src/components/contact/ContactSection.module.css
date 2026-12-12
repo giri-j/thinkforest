@@ -544,24 +544,90 @@ legend.q + * {
   gap: 14px 18px;
   margin-top: 22px;
 }
-.send {
-  padding: 18px 34px;
+/* 키캡 버튼 — 금색 키 윗면(.keyCap)과 그 아래로 보이는 키 옆면(그림자 한 겹).
+   누를 때는 빠르게 내려가고, 놓으면 제자리까지 부드럽게 올라온다 */
+.key {
+  --key-side: #9a7637;  /* 키 옆면 */
+  --key-depth: 7px;     /* 키가 떠 있는 높이 = 눌리는 거리 */
+  position: relative;
+  display: inline-block;
+  padding: 0 0 var(--key-depth); /* 눌려도 아래 줄이 움직이지 않게 자리를 미리 잡아 둔다 */
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.keyCap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  min-width: 240px;
+  height: 84px;
+  padding: 0 24px;
+  border-radius: 14px;
+  /* 윗면은 가운데가 살짝 오목한 금색 — 위는 밝게, 아래는 조금 어둡게 */
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 244, 214, 0.55), transparent 60%),
+    linear-gradient(180deg, #ecc983, #d9ad5f);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 235, 0.7),     /* 윗모서리 하이라이트 */
+    inset 0 -2px 0 rgba(120, 88, 30, 0.35),     /* 아랫모서리 */
+    0 var(--key-depth) 0 var(--key-side),       /* 키 옆면 */
+    0 calc(var(--key-depth) + 6px) 18px rgba(0, 0, 0, 0.5); /* 바닥 그림자 */
+  color: #14160f;
+  /* 놓을 때는 제자리까지 부드럽게만 올라온다 (제자리보다 위로 튀지 않게) */
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.2s;
+}
+.keyLegend {
+  order: 2; /* 글씨 오른쪽에 */
+  font-family: var(--f-mono);
+  font-size: 20px;
+  line-height: 1;
+  opacity: 0.6;
+}
+.keyLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--f-sans);
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 700;
   letter-spacing: -0.01em;
-  background: var(--c-gold);
-  border-color: var(--c-gold);
-  color: var(--c-bg);
 }
-.send:hover {
-  background: #edc988;
-  transform: translateY(-2px);
+/* 손가락을 올리면 아주 조금 내려앉고 밝아진다 */
+.key:hover .keyCap {
+  transform: translateY(1px);
+  filter: brightness(1.05);
 }
-.send:disabled {
+/* 눌림 — 빠르게 바닥까지. 보내는 동안(disabled)은 눌린 채로 둔다 */
+.key:active .keyCap,
+.key:disabled .keyCap {
+  transform: translateY(calc(var(--key-depth) - 1px));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 235, 0.5),
+    inset 0 -1px 0 rgba(120, 88, 30, 0.3),
+    0 1px 0 var(--key-side),
+    0 2px 5px rgba(0, 0, 0, 0.5);
+  transition-duration: 0.06s;
+  transition-timing-function: ease-out;
+}
+.key:disabled {
   cursor: progress;
-  opacity: 0.75;
-  transform: none;
+}
+.key:focus-visible {
+  outline: none;
+}
+.key:focus-visible .keyCap {
+  outline: 2px solid var(--c-gold);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .keyCap { transition: none; }
 }
 
 .alt {
@@ -769,9 +835,9 @@ legend.q + * {
   .textarea {
     font-size: 16px;
   }
-  .send {
+  .key,
+  .keyCap {
     width: 100%;
-    justify-content: center;
   }
   .done {
     min-height: 440px;
