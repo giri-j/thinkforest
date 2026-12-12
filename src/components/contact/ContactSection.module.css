@@ -564,7 +564,7 @@ legend.q + * {
   justify-content: space-between;
   gap: 28px;
   min-width: 240px;
-  height: 84px;
+  height: 67px; /* 84px에서 20% 슬림하게 */
   padding: 0 24px;
   border-radius: 14px;
   /* 윗면은 가운데가 살짝 오목한 금색 — 위는 밝게, 아래는 조금 어둡게 */
