@@ -20,7 +20,7 @@ export const stats: Stat[] = [
     { value: '2', unit: '개월', label: '0에서부터 서비스 출시 후 유료화까지' },
     { value: '12', unit: '년', label: '커머스 현장부터 사업까지' },
     { value: '30', unit: '억', label: 'IR자료 작성, 투자 유치 성공' },
-    { value: '200', unit: '%', label: '교육 플랫폼 월간 활성 사용자 증가' },
+    { value: '1', unit: '억원+', label: '1억원 이상 대형 프로젝트 다회 매니징' },
     { value: '150,000,000', unit: '₩/월', label: '대기업 커머스 비용 절감' },
 ]
 
@@ -197,7 +197,7 @@ export const featuredCases: FeaturedCase[] = [
         problem: '폐쇄적인 구조와 일방향 교육 경험, 낯선 건설 도메인',
         approach: '발주사의 언어를 먼저 익히고, 권한 체계와 양방향 소통 구조를 재설계',
         result: 'PM으로 발주사의 결정을 돕는 기준점 역할',
-        metric: '월간 활성 사용자 200% 증가',
+        metric: '약 1억 원 규모, 상주 파견 밀착 근무',
     },
 ]
 
