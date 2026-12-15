@@ -243,7 +243,7 @@ export const otherProjects: OtherProject[] = [
         title: '대기업 커머스 주문수행율 개선',
         rank: 14,
         company: 'lotteon',
-        metric: '대규모 비용 절감 및 매장-고객-사측 win-win 구조',
+        metric: '결품률 3.0% → 1.5%로 개선, 월 1.5억 비용 절감',
         org: "대기업 'L그룹'",
         tag: 'Operation',
         note: '배송 할당 정책과 패널티 정책을 바꿔 결품률 3% → 1.5%',
