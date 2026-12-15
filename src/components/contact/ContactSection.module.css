@@ -69,9 +69,10 @@
 .h1 {
   margin: 0 0 28px;
   font-family: var(--f-head);
-  font-size: clamp(52px, 6.8vw, 112px);
+  font-size: clamp(52px, 5.9vw, 84px); /* 한 줄이 왼쪽 칸 폭 안에 들어오는 크기 */
   font-weight: 800;
   line-height: 0.98;
+  white-space: nowrap; /* 'Get in touch.' 한 줄로 */
   letter-spacing: -0.05em;
   color: var(--c-ink);
 }
@@ -202,7 +203,7 @@
 .socials {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 32px;
+  gap: 12px 22px;
   margin: 28px 0 0;
   padding: 0;
   list-style: none;
@@ -210,7 +211,7 @@
 .social {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 7px;
   color: var(--c-ink2);
   text-decoration: none;
   transition: color 0.25s;
@@ -218,9 +219,9 @@
 .social:hover {
   color: var(--c-gold);
 }
-.socialArrow {
-  color: var(--c-grey);
-  font-size: 11px;
+.social .mono {
+  font-size: 12px;
+  letter-spacing: 0;
 }
 
 .pill {
@@ -256,6 +257,35 @@
   font-family: var(--f-sans);
   font-size: 14.5px;
   letter-spacing: 0;
+}
+
+/* 김이 나는 커피 (CoffeeSteam) — 사진 위에 김을 그리는 캔버스를 겹친다 */
+.coffee {
+  position: relative;
+  width: 100%;
+  max-width: 308px;
+  aspect-ratio: 4 / 5; /* 위 20%는 김이 올라갈 자리 */
+  margin: -40px 0 32px -12px;
+  touch-action: pan-y; /* 손가락으로 김을 저어도 세로 스크롤은 그대로 */
+  cursor: crosshair;
+}
+.coffeeImg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.45));
+}
+.coffeeSteam {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* 카드 테두리가 없으니 김 위쪽 끝이 상자 경계에서 잘려 보이지 않게 */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%);
+  mask-image: linear-gradient(to bottom, transparent, #000 35%);
 }
 
 /* ───────── 오른쪽: 편지지 ───────── */

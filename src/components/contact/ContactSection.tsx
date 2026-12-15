@@ -9,6 +9,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, FormEvent } from 'react';
 import s from './ContactSection.module.css';
+import CoffeeSteam from './CoffeeSteam';
 import ConveyorLoop from '@/components/ui/conveyor-loop';
 import {
   CONTACT_EMAIL,
@@ -115,6 +116,13 @@ function SocialIcon({ kind }: { kind: string }) {
         <rect x="3" y="3" width="18" height="18" rx="5" />
         <circle cx="12" cy="12" r="4.2" />
         <circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  if (kind === 'mail')
+    return (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+        <rect x="2.5" y="5" width="19" height="14" rx="3" />
+        <path d="M3.5 6.5l8.5 6.5 8.5-6.5" strokeLinejoin="round" />
       </svg>
     );
   return (
@@ -283,17 +291,22 @@ export default function ContactSection() {
       <div className={s.aside}>
         <div className={s.asideInner}>
           <h1 id={id('title')} className={s.h1} style={d(1)}>
-            Let&apos;s build <em>together.</em>
+            Get in <em>touch.</em>
           </h1>
           <p className={s.sub} style={d(2)}>
             무엇이든 제안해주세요.
             <br />
-            긍정적으로 되게 만들어봅시다.
+            긍정적으로 생각해보겠습니다.
           </p>
 
           <a href="#letter" className={`${s.pill} ${s.mobileOnly}`} style={d(3)}>
             제안 보내기 ↓
           </a>
+
+          {/* 김이 나는 커피 — 마우스로 김을 휘저을 수 있다. 연락처 위에 둔다 */}
+          <div style={d(3)}>
+            <CoffeeSteam />
+          </div>
 
           <dl className={s.meta} style={d(3)}>
             <div>
@@ -306,12 +319,6 @@ export default function ContactSection() {
               <dt>답장</dt>
               <dd>보통 {REPLY_TIME} 안에 드려요</dd>
             </div>
-            <div>
-              <dt>메일</dt>
-              <dd>
-                <CopyEmail />
-              </dd>
-            </div>
           </dl>
 
           <ul className={s.socials} style={d(4)}>
@@ -320,12 +327,15 @@ export default function ContactSection() {
                 <a href={so.href} target="_blank" rel="noopener noreferrer" className={s.social}>
                   <SocialIcon kind={so.kind} />
                   <span className={s.mono}>{so.label}</span>
-                  <span className={`${s.mono} ${s.socialArrow}`} aria-hidden="true">
-                    ↗
-                  </span>
                 </a>
               </li>
             ))}
+            <li>
+              <a href={`mailto:${CONTACT_EMAIL}`} className={s.social}>
+                <SocialIcon kind="mail" />
+                <span className={s.mono}>{CONTACT_EMAIL}</span>
+              </a>
+            </li>
           </ul>
         </div>
       </div>
