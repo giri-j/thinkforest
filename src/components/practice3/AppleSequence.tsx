@@ -6,6 +6,7 @@
    두 장면 모두 숨 쉬듯 미세하게 확대되고 마우스를 따라 살짝 기울어지며 빛 입자가 떠다닌다.
    프레임: public/practice3/{o,f,t,n}/NNN.webp (o=나무 회전, f=사과 낙하, t=Turn on the light(스크롤로 불이 켜짐), n=hero-loop(다 켜진 뒤 반복, 영상 재생이 막힐 때의 대체 프레임)) */
 
+import ToTopButton from '@/components/ui/ToTopButton'
 import { useCallback, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { heroP2 } from '@/components/practice2/extra'
@@ -1052,18 +1053,7 @@ export default function AppleSequence() {
         </div>
         <div ref={sigRef} className={s.sig} style={{ opacity: 0 }}>
           <span><Link href="/blog" className={s.sigLink}>기획자의 생각 읽어보기 →</Link></span>
-          <button type="button" className={s.toTop} aria-label="맨 위로" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-            <span className={s.toTopFill} aria-hidden="true" />
-            {/* 마우스를 올리면 금색 화살표가 위로 빠지고, 어두운 화살표가 아래에서 올라온다 (transform만) */}
-            <span className={s.toTopIcon} aria-hidden="true">
-              {[s.toTopA, s.toTopB].map((c) => (
-                <svg key={c} className={c} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M10 16.5V3.75" />
-                  <path d="M4.75 9 10 3.75 15.25 9" />
-                </svg>
-              ))}
-            </span>
-          </button>
+          <ToTopButton />
           <span>{COPYRIGHT}</span>
         </div>
       </div>

@@ -10,6 +10,7 @@
    새 영상은 서로 구름이 이어지지 않아서, 영상 사이를 XFADE초 겹쳐 섞는다. 나무 드래그 회전은 없다(연도 주석은 고정 좌표).
    원본은 사과가 왼쪽이라 왼쪽 제목에 가려져서, 프레임을 좌우로 뒤집어 사과를 오른쪽(기존 홈과 같은 자리)에 둔다. */
 
+import ToTopButton from '@/components/ui/ToTopButton'
 import { useCallback, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { heroP2 } from '@/components/practice2/extra'
@@ -720,18 +721,7 @@ export default function AppleSequence2() {
         </div>
         <div ref={sigRef} className={s.sig} style={{ opacity: 0 }}>
           <span><Link href="/blog" className={s.sigLink}>기획자의 생각 읽어보기 →</Link></span>
-          <button type="button" className={s.toTop} aria-label="맨 위로" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-            <span className={s.toTopFill} aria-hidden="true" />
-            {/* 마우스를 올리면 금색 화살표가 위로 빠지고, 어두운 화살표가 아래에서 올라온다 (transform만) */}
-            <span className={s.toTopIcon} aria-hidden="true">
-              {[s.toTopA, s.toTopB].map((c) => (
-                <svg key={c} className={c} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M10 16.5V3.75" />
-                  <path d="M4.75 9 10 3.75 15.25 9" />
-                </svg>
-              ))}
-            </span>
-          </button>
+          <ToTopButton />
           <span>{COPYRIGHT}</span>
         </div>
       </div>
